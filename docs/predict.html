@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>SolarVision | Prediction Dashboard</title>
 
 <style>
@@ -209,26 +210,80 @@ footer {
     padding: 25px;
     line-height: 1.8;
 }
+
+/* Intelligent Environmental Analysis */
+
+.analysis-panel {
+    margin: 20px 0;
+    line-height: 1.6;
+}
+
+.analysis-panel[hidden] {
+    display: none !important;
+}
+
+.analysis-item {
+    padding: 16px;
+    border-radius: 10px;
+    margin: 12px 0;
+    border-left: 4px solid;
+    overflow-wrap: anywhere;
+}
+
+.analysis-item h3 {
+    font-size: 16px;
+    margin: 0 0 8px;
+}
+
+.analysis-item ul {
+    margin: 0;
+    padding-left: 22px;
+}
+
+.analysis-warning {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #d97706;
+}
+
+.analysis-recommendation {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #16a34a;
+}
+
 </style>
 </head>
 
 <body>
 
 <nav>
+
     <div class="logo">☀ SolarVision</div>
+
     <div>
         <a href="index.html">Home</a>
         <a href="predict.html">Prediction</a>
+        <a href="performance.html">Model Performance</a>
+        <a href="dashboard.html">Dashboard</a>
         <a href="index.html#about">About</a>
     </div>
+
 </nav>
 
 <section class="header">
+
     <h1>Solar Power Prediction Dashboard</h1>
-    <p>Machine learning-powered solar energy estimation</p>
+
+    <p>
+        Machine learning-powered solar energy estimation
+    </p>
+
 </section>
 
 <main class="container">
+
+    <!-- Prediction Form -->
 
     <section class="card">
 
@@ -239,130 +294,268 @@ footer {
             <div class="form-grid">
 
                 <div>
-                    <label for="plant">Select Solar Plant</label>
+
+                    <label for="plant">
+                        Select Solar Plant
+                    </label>
+
                     <select id="plant">
-                        <option value="plant1">Plant 1</option>
-                        <option value="plant2">Plant 2</option>
+
+                        <option value="plant1">
+                            Plant 1
+                        </option>
+
+                        <option value="plant2">
+                            Plant 2
+                        </option>
+
                     </select>
+
                 </div>
 
                 <div>
-                    <label for="ambient">Ambient Temperature (°C)</label>
-                    <input type="number" id="ambient"
-                           value="28" step="any" required>
+
+                    <label for="ambient">
+                        Ambient Temperature (°C)
+                    </label>
+
+                    <input type="number"
+                           id="ambient"
+                           value="28"
+                           min="-20"
+                           max="70"
+                           step="any"
+                           required>
+
                 </div>
 
                 <div>
-                    <label for="module">Module Temperature (°C)</label>
-                    <input type="number" id="module"
-                           value="35" step="any" required>
+
+                    <label for="module">
+                        Module Temperature (°C)
+                    </label>
+
+                    <input type="number"
+                           id="module"
+                           value="35"
+                           min="-20"
+                           max="120"
+                           step="any"
+                           required>
+
                 </div>
 
                 <div>
-                    <label for="irradiation">Solar Irradiation</label>
-                    <input type="number" id="irradiation"
-                           value="0.65" min="0"
-                           step="any" required>
+
+                    <label for="irradiation">
+                        Solar Irradiation
+                    </label>
+
+                    <input type="number"
+                           id="irradiation"
+                           value="0.65"
+                           min="0"
+                           max="2"
+                           step="any"
+                           required>
+
                 </div>
 
                 <div>
-                    <label for="date">Prediction Date</label>
-                    <input type="date" id="date"
-                           value="2020-06-01" required>
+
+                    <label for="date">
+                        Prediction Date
+                    </label>
+
+                    <input type="date"
+                           id="date"
+                           value="2020-06-01"
+                           required>
+
                 </div>
 
                 <div>
-                    <label for="time">Prediction Time</label>
-                    <input type="time" id="time"
-                           value="12:00" required>
+
+                    <label for="time">
+                        Prediction Time
+                    </label>
+
+                    <input type="time"
+                           id="time"
+                           value="12:00"
+                           required>
+
                 </div>
 
             </div>
 
-            <button type="submit" id="predictButton">
+            <button type="submit"
+                    id="predictButton">
+
                 ⚡ Predict Solar Power
+
             </button>
 
         </form>
 
-        <div id="status" class="status"
-             role="status" aria-live="polite"></div>
+        <div id="status"
+             class="status"
+             role="status"
+             aria-live="polite">
+        </div>
 
     </section>
 
-    <section class="card" id="resultSection" hidden>
 
-        <h2 id="resultTitle">Prediction Results</h2>
+    <!-- Prediction Results -->
+
+    <section class="card"
+             id="resultSection"
+             hidden>
+
+        <h2 id="resultTitle">
+            Prediction Results
+        </h2>
 
         <div class="results">
 
             <div class="metric">
+
                 <h3>⚡ Predicted DC Power</h3>
+
                 <h1 id="dcPower">--</h1>
+
                 <p>Dataset units</p>
+
             </div>
 
             <div class="metric">
+
                 <h3>🔋 Predicted AC Power</h3>
+
                 <h1 id="acPower">--</h1>
+
                 <p>Dataset units</p>
+
             </div>
 
         </div>
 
+
+        <!-- Intelligent Warnings and Recommendations -->
+
+        <div id="environmentAnalysis"
+             class="analysis-panel"
+             role="status"
+             aria-live="polite"
+             hidden>
+        </div>
+
+
+        <!-- Plant Comparison -->
+
         <h2>Plant Comparison</h2>
 
         <table>
+
             <thead>
+
                 <tr>
                     <th>Solar Plant</th>
                     <th>DC Power</th>
                     <th>AC Power</th>
                 </tr>
+
             </thead>
 
             <tbody>
+
                 <tr>
+
                     <td>Plant 1</td>
+
                     <td id="p1dc">--</td>
+
                     <td id="p1ac">--</td>
+
                 </tr>
 
                 <tr>
+
                     <td>Plant 2</td>
+
                     <td id="p2dc">--</td>
+
                     <td id="p2ac">--</td>
+
                 </tr>
+
             </tbody>
+
         </table>
 
         <p class="note">
+
             Predictions are estimates generated using
-            trained Random Forest models. All power
+            trained Random Forest models and backend
+            physical consistency rules. All power
             values are expressed in dataset units.
+
         </p>
 
     </section>
 
+
+    <!-- About Prediction Engine -->
+
     <section class="card">
+
         <h2>About the Prediction Engine</h2>
 
         <p class="note">
+
             SolarVision uses four trained Random Forest
             Regression models to estimate AC and DC
             power generation for two solar plants.
+
             Environmental and time-based features are
             processed through the FastAPI backend.
+
         </p>
+
+        <p class="note">
+
+            The intelligent validation system identifies
+            potentially inconsistent environmental inputs,
+            provides operational recommendations and
+            returns zero expected solar generation when
+            irradiation is zero.
+
+        </p>
+
     </section>
 
 </main>
 
+
+<!-- Footer -->
+
 <footer>
-    <p>SolarVision | Intelligent Solar Energy Management</p>
-    <p>Random Forest • FastAPI • Render • GitHub Pages</p>
-    <p>SDC-I Academic Project | 2026-27</p>
+
+    <p>
+        SolarVision | Intelligent Solar Energy Management
+    </p>
+
+    <p>
+        Random Forest • FastAPI • Render • GitHub Pages
+    </p>
+
+    <p>
+        SDC-I Academic Project | 2026-27
+    </p>
+
 </footer>
+
 
 <script>
 
@@ -371,182 +564,458 @@ const API_URL =
 
 const get = id => document.getElementById(id);
 
+
+// Format prediction values
+
 function formatNumber(value) {
+
     return Number(value).toLocaleString("en-US", {
+
         minimumFractionDigits: 2,
+
         maximumFractionDigits: 2
+
     });
+
 }
+
+
+// Display status messages
 
 function showStatus(message, type) {
+
     const status = get("status");
+
     status.textContent = message;
+
     status.className = "status " + type;
+
     status.style.display = "block";
+
 }
 
-get("predictionForm").addEventListener(
-    "submit", async function(event) {
 
-    event.preventDefault();
+// Render environmental warnings and recommendations
 
-    const button = get("predictButton");
+function renderEnvironmentalAnalysis(analysis) {
 
-    button.disabled = true;
-    button.textContent = "Predicting...";
+    const panel = get("environmentAnalysis");
 
-    get("resultSection").hidden = true;
+    panel.replaceChildren();
 
-    showStatus(
-        "Connecting to the ML prediction server. " +
-        "Please wait; the server may take time to wake up.",
-        "loading"
-    );
+    panel.hidden = true;
 
-    const controller = new AbortController();
+    if (!analysis || typeof analysis !== "object") {
 
-    const timeout = setTimeout(
-        () => controller.abort(), 120000
-    );
-
-    try {
-
-        const plant = get("plant").value;
-
-        const ambient = Number(get("ambient").value);
-        const module = Number(get("module").value);
-        const irradiation = Number(get("irradiation").value);
-
-        const [year, month, date] =
-            get("date").value.split("-").map(Number);
-
-        const [hour, minute] =
-            get("time").value.split(":").map(Number);
-
-        const dayOfYear = Math.floor(
-            (
-                Date.UTC(year, month - 1, date) -
-                Date.UTC(year, 0, 1)
-            ) / 86400000
-        ) + 1;
-
-        const fractionalHour = hour + minute / 60;
-
-        const data = {
-            AMBIENT_TEMPERATURE: ambient,
-            MODULE_TEMPERATURE: module,
-            IRRADIATION: irradiation,
-            HOUR: hour,
-            MINUTE: minute,
-            MONTH: month,
-            DAY_OF_YEAR: dayOfYear,
-
-            HOUR_SIN: Math.sin(
-                2 * Math.PI * fractionalHour / 24
-            ),
-
-            HOUR_COS: Math.cos(
-                2 * Math.PI * fractionalHour / 24
-            ),
-
-            DOY_SIN: Math.sin(
-                2 * Math.PI * dayOfYear / 366
-            ),
-
-            DOY_COS: Math.cos(
-                2 * Math.PI * dayOfYear / 366
-            )
-        };
-
-        const response = await fetch(API_URL, {
-            method: "POST",
-
-            headers: {
-                "Content-Type": "application/json"
-            },
-
-            body: JSON.stringify(data),
-            signal: controller.signal
-        });
-
-        if (!response.ok) {
-            throw new Error(
-                "Server returned HTTP " + response.status
-            );
-        }
-
-        const result = await response.json();
-
-        const p = result.predictions;
-
-        const keys = [
-            "plant1_dc", "plant1_ac",
-            "plant2_dc", "plant2_ac"
-        ];
-
-        if (!p || !keys.every(
-            key => Number.isFinite(p[key])
-        )) {
-            throw new Error("Invalid prediction response.");
-        }
-
-        get("dcPower").textContent =
-            formatNumber(p[plant + "_dc"]);
-
-        get("acPower").textContent =
-            formatNumber(p[plant + "_ac"]);
-
-        get("p1dc").textContent =
-            formatNumber(p.plant1_dc);
-
-        get("p1ac").textContent =
-            formatNumber(p.plant1_ac);
-
-        get("p2dc").textContent =
-            formatNumber(p.plant2_dc);
-
-        get("p2ac").textContent =
-            formatNumber(p.plant2_ac);
-
-        get("resultTitle").textContent =
-            "Prediction Results — " +
-            (plant === "plant1" ? "Plant 1" : "Plant 2");
-
-        get("resultSection").hidden = false;
-
-        showStatus(
-            "✓ Prediction Successful!",
-            "success"
-        );
-
-        get("resultSection").scrollIntoView({
-            behavior: "smooth"
-        });
-
-    } catch (error) {
-
-        showStatus(
-            error.name === "AbortError"
-            ? "The server took too long to respond. Please retry."
-            : "Prediction failed: " + error.message,
-            "error"
-        );
-
-    } finally {
-
-        clearTimeout(timeout);
-
-        button.disabled = false;
-
-        button.textContent = "⚡ Predict Solar Power";
+        return;
 
     }
 
-});
+    const groups = [
+
+        [
+            "⚠ Environmental Warning",
+            "analysis-warning",
+            analysis.warnings
+        ],
+
+        [
+            "💡 Smart Recommendations",
+            "analysis-recommendation",
+            analysis.recommendations
+        ]
+
+    ];
+
+    for (const [title, className, messages] of groups) {
+
+        if (!Array.isArray(messages)) {
+
+            continue;
+
+        }
+
+        const valid = messages.filter(
+
+            message =>
+                typeof message === "string"
+                && message.trim()
+
+        );
+
+        if (!valid.length) {
+
+            continue;
+
+        }
+
+        const section = document.createElement("div");
+
+        section.className =
+            "analysis-item " + className;
+
+        const heading = document.createElement("h3");
+
+        heading.textContent = title;
+
+        const list = document.createElement("ul");
+
+        for (const message of valid) {
+
+            const item = document.createElement("li");
+
+            item.textContent = message;
+
+            list.appendChild(item);
+
+        }
+
+        section.append(heading, list);
+
+        panel.appendChild(section);
+
+    }
+
+    panel.hidden = !panel.childElementCount;
+
+}
+
+
+// Prediction form submission
+
+get("predictionForm").addEventListener(
+
+    "submit",
+
+    async function(event) {
+
+        event.preventDefault();
+
+        const button = get("predictButton");
+
+        button.disabled = true;
+
+        button.textContent = "Predicting...";
+
+        get("resultSection").hidden = true;
+
+        renderEnvironmentalAnalysis(null);
+
+        showStatus(
+
+            "Connecting to the ML prediction server. " +
+            "Please wait; the server may take time to wake up.",
+
+            "loading"
+
+        );
+
+        const controller = new AbortController();
+
+        const timeout = setTimeout(
+
+            () => controller.abort(),
+
+            120000
+
+        );
+
+        try {
+
+            // Read prediction inputs
+
+            const plant = get("plant").value;
+
+            const ambient =
+                Number(get("ambient").value);
+
+            const module =
+                Number(get("module").value);
+
+            const irradiation =
+                Number(get("irradiation").value);
+
+
+            // Extract date and time
+
+            const [year, month, date] =
+
+                get("date").value
+                    .split("-")
+                    .map(Number);
+
+            const [hour, minute] =
+
+                get("time").value
+                    .split(":")
+                    .map(Number);
+
+
+            // Calculate day of year
+
+            const dayOfYear = Math.floor(
+
+                (
+                    Date.UTC(year, month - 1, date)
+                    -
+                    Date.UTC(year, 0, 1)
+                ) / 86400000
+
+            ) + 1;
+
+
+            // Calculate cyclical features
+
+            const fractionalHour = hour + minute / 60;
+
+            const data = {
+
+                AMBIENT_TEMPERATURE: ambient,
+
+                MODULE_TEMPERATURE: module,
+
+                IRRADIATION: irradiation,
+
+                HOUR: hour,
+
+                MINUTE: minute,
+
+                MONTH: month,
+
+                DAY_OF_YEAR: dayOfYear,
+
+                HOUR_SIN: Math.sin(
+
+                    2 * Math.PI * fractionalHour / 24
+
+                ),
+
+                HOUR_COS: Math.cos(
+
+                    2 * Math.PI * fractionalHour / 24
+
+                ),
+
+                DOY_SIN: Math.sin(
+
+                    2 * Math.PI * dayOfYear / 366
+
+                ),
+
+                DOY_COS: Math.cos(
+
+                    2 * Math.PI * dayOfYear / 366
+
+                )
+
+            };
+
+
+            // Send request to FastAPI
+
+            const response = await fetch(API_URL, {
+
+                method: "POST",
+
+                headers: {
+
+                    "Content-Type": "application/json"
+
+                },
+
+                body: JSON.stringify(data),
+
+                signal: controller.signal
+
+            });
+
+
+            // Read API response
+
+            const result = await response.json();
+
+
+            // Handle backend validation errors
+
+            if (!response.ok) {
+
+                const detail = result.detail;
+
+                throw new Error(
+
+                    Array.isArray(detail)
+
+                    ? detail.map(
+
+                        item =>
+
+                            (item.loc || [])
+                                .slice(1)
+                                .join(".")
+
+                            + ": " + item.msg
+
+                    ).join("; ")
+
+                    : typeof detail === "string"
+
+                    ? detail
+
+                    : "Server returned HTTP "
+                        + response.status
+
+                );
+
+            }
+
+
+            // Validate prediction response
+
+            const p = result.predictions;
+
+            const keys = [
+
+                "plant1_dc",
+
+                "plant1_ac",
+
+                "plant2_dc",
+
+                "plant2_ac"
+
+            ];
+
+            if (
+
+                !p ||
+
+                !keys.every(
+
+                    key => Number.isFinite(p[key])
+
+                )
+
+            ) {
+
+                throw new Error(
+
+                    "Invalid prediction response."
+
+                );
+
+            }
+
+
+            // Display selected plant results
+
+            get("dcPower").textContent =
+
+                formatNumber(p[plant + "_dc"]);
+
+            get("acPower").textContent =
+
+                formatNumber(p[plant + "_ac"]);
+
+
+            // Display plant comparison
+
+            get("p1dc").textContent =
+
+                formatNumber(p.plant1_dc);
+
+            get("p1ac").textContent =
+
+                formatNumber(p.plant1_ac);
+
+            get("p2dc").textContent =
+
+                formatNumber(p.plant2_dc);
+
+            get("p2ac").textContent =
+
+                formatNumber(p.plant2_ac);
+
+
+            // Update result heading
+
+            get("resultTitle").textContent =
+
+                "Prediction Results — " +
+
+                (
+                    plant === "plant1"
+                    ? "Plant 1"
+                    : "Plant 2"
+                );
+
+
+            // Display intelligent environmental analysis
+
+            renderEnvironmentalAnalysis(result.analysis);
+
+
+            // Show results
+
+            get("resultSection").hidden = false;
+
+
+            // Show warning or success status
+
+            showStatus(
+
+                result.analysis?.status === "warning"
+
+                    ? "Prediction completed. Review the environmental warnings below."
+
+                    : "✓ Prediction Successful!",
+
+                result.analysis?.status === "warning"
+
+                    ? "loading"
+
+                    : "success"
+
+            );
+
+
+            // Scroll to prediction results
+
+            get("resultSection").scrollIntoView({
+
+                behavior: "smooth"
+
+            });
+
+
+        } catch (error) {
+
+            showStatus(
+
+                error.name === "AbortError"
+
+                ? "The server took too long to respond. Please retry."
+
+                : "Prediction failed: " + error.message,
+
+                "error"
+
+            );
+
+        } finally {
+
+            clearTimeout(timeout);
+
+            button.disabled = false;
+
+            button.textContent = "⚡ Predict Solar Power";
+
+        }
+
+    }
+
+);
 
 </script>
 
 </body>
 </html>
-
-    
