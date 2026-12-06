@@ -4,25 +4,54 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SolarVision | Solar Energy Intelligence</title>
+
+<title>SolarVision | Intelligent Solar Power Prediction</title>
 
 <style>
+
+:root {
+    --bg: #071510;
+    --card: #10271e;
+    --border: #284b3a;
+    --green: #16a34a;
+    --light: #4ade80;
+    --yellow: #facc15;
+    --muted: #a7c4b5;
+}
+
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
+    margin: 0;
     font-family: Arial, sans-serif;
-    background: #f0f5f2;
-    color: #18352c;
+    background: var(--bg);
+    color: white;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #071510f5;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
 }
 
 nav {
-    background: #102b26;
-    color: white;
-    padding: 22px 6%;
+    max-width: 1400px;
+    margin: auto;
+    padding: 20px 5%;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -31,280 +60,1096 @@ nav {
 }
 
 .logo {
-    font-size: 26px;
+    font-size: 27px;
+    color: var(--yellow);
     font-weight: bold;
-    color: #facc15;
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    margin: 10px;
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
 }
 
-nav a:hover {
-    color: #facc15;
+.nav-links a {
+    font-size: 14px;
+    color: #d1e7da;
 }
 
-.hero {
-    background: linear-gradient(135deg, #102b26, #176749);
-    color: white;
-    padding: 100px 8%;
-    text-align: center;
-}
-
-.hero h1 {
-    font-size: clamp(32px, 5vw, 55px);
-    margin-bottom: 20px;
-}
-
-.hero p {
-    max-width: 750px;
-    margin: auto;
-    line-height: 1.8;
-    font-size: 18px;
-    color: #d1fae5;
+.nav-links a:hover {
+    color: var(--light);
 }
 
 .btn {
     display: inline-block;
-    background: #facc15;
-    color: #102b26;
-    padding: 15px 28px;
-    border-radius: 8px;
-    text-decoration: none;
+    padding: 14px 23px;
+    border-radius: 10px;
     font-weight: bold;
+    font-size: 15px;
+    transition: 0.2s;
+    text-align: center;
+}
+
+.primary {
+    background: var(--green);
+    color: white !important;
+}
+
+.primary:hover {
+    background: #15803d;
+    transform: translateY(-2px);
+}
+
+.secondary {
+    border: 1px solid #39594a;
+    color: #bbf7d0;
+}
+
+.secondary:hover {
+    background: var(--card);
+    transform: translateY(-2px);
+}
+
+.hero {
+    max-width: 1400px;
+    margin: auto;
+    padding: 85px 6% 60px;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.tag {
+    display: inline-block;
+    padding: 10px 17px;
+    background: #123d28;
+    color: #86efac;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 5vw, 72px);
+    line-height: 1.1;
+    margin: 25px 0;
+}
+
+.hero h1 span {
+    color: var(--light);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 600px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
     margin-top: 30px;
 }
 
-.btn:hover {
-    background: #fde047;
+.illustration {
+    background: radial-gradient(
+        ellipse at center,
+        #123d2855,
+        transparent 75%
+    );
+}
+
+.illustration svg {
+    width: 100%;
+    height: auto;
 }
 
 .stats {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 20px 5%;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 20px;
-    padding: 40px 8%;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
 }
 
-.card {
-    background: white;
-    padding: 30px;
-    border-radius: 14px;
-    box-shadow: 0 4px 15px #0000000d;
+.stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
     text-align: center;
 }
 
-.card h2 {
-    color: #176749;
-    font-size: 32px;
-    margin-bottom: 10px;
+.stat h2 {
+    color: var(--light);
+    font-size: 36px;
+    margin: 0 0 10px;
+}
+
+.stat p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
 }
 
 .section {
-    padding: 45px 8%;
+    max-width: 1300px;
+    margin: auto;
+    padding: 75px 5%;
+    scroll-margin-top: 100px;
 }
 
-.section h2 {
+.section-heading {
     text-align: center;
-    margin-bottom: 30px;
-    font-size: 30px;
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    font-size: clamp(28px, 4vw, 40px);
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    line-height: 1.7;
 }
 
 .features {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 22px;
 }
 
-.feature {
-    background: white;
-    border-radius: 12px;
+.feature-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
     padding: 28px;
-    border-top: 4px solid #176749;
+    transition: 0.25s;
 }
 
-.feature h3 {
-    margin-bottom: 12px;
+.feature-card:hover {
+    border-color: var(--light);
+    transform: translateY(-5px);
 }
 
-.feature p {
-    line-height: 1.7;
-    color: #52645b;
+.feature-icon {
+    font-size: 34px;
+    margin-bottom: 18px;
 }
 
-.about {
-    background: #dceee3;
+.feature-card h3 {
+    font-size: 20px;
+    margin: 10px 0;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.architecture {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.arch-box {
+    flex: 1;
+    min-width: 150px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px 15px;
     text-align: center;
+}
+
+.arch-box h3 {
+    color: #86efac;
+    font-size: 18px;
+}
+
+.arch-box p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.arrow {
+    color: var(--light);
+    font-size: 28px;
+}
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.tech {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 20px 10px;
+    border-radius: 12px;
+    text-align: center;
+    color: #bbf7d0;
+    font-weight: bold;
+}
+
+.roles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.role-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 30px;
+    border-radius: 18px;
+}
+
+.role-card h3 {
+    color: var(--light);
+    font-size: 24px;
+    margin-top: 0;
+}
+
+.role-card ul {
+    padding-left: 22px;
+    color: #d1e7da;
+    line-height: 2.2;
+}
+
+.about-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 35px;
+}
+
+.about-card p {
+    color: var(--muted);
+    font-size: 16px;
     line-height: 1.9;
 }
 
-footer {
-    background: #102b26;
-    color: #d1fae5;
-    padding: 25px;
+.cta {
+    margin: 30px auto 70px;
+    max-width: 1150px;
+    padding: 55px 25px;
+    background: linear-gradient(
+        135deg,
+        #123d28,
+        #10271e
+    );
+    border: 1px solid #39594a;
+    border-radius: 22px;
     text-align: center;
+}
+
+.cta h2 {
+    font-size: clamp(27px, 4vw, 40px);
+    margin-top: 0;
+}
+
+.cta p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 35px 5%;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
     line-height: 1.8;
 }
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin: 20px 0;
+}
+
+.footer-links a {
+    color: #86efac;
+}
+
+@media(max-width: 850px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 45px;
+        gap: 25px;
+    }
+
+    .illustration {
+        max-width: 550px;
+        margin: auto;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tech-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .architecture {
+        flex-direction: column;
+    }
+
+    .arch-box {
+        width: 100%;
+    }
+
+    .arrow {
+        transform: rotate(90deg);
+    }
+
+    .cta {
+        margin-left: 5%;
+        margin-right: 5%;
+    }
+}
+
+@media(max-width: 550px) {
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .features,
+    .roles {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .section {
+        padding-top: 45px;
+        padding-bottom: 45px;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
+
 </style>
 </head>
 
 <body>
 
-<nav>
-    <div class="logo">☀ SolarVision</div>
+<!-- Navigation -->
+
+<header>
+
+    <nav>
+
+        <a href="index.html" class="logo">
+            ☀ SolarVision
+        </a>
+
+        <div class="nav-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="#features">Features</a>
+
+            <a href="#architecture">Architecture</a>
+
+            <a href="#about">About</a>
+
+            <a href="login.html"
+               class="btn primary"
+               id="navLogin">
+
+                Login / Register
+
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+<!-- Hero Section -->
+
+<section class="hero">
 
     <div>
-        <a href="#home">Home</a>
-        <a href="predict.html">Prediction</a>
-        <a href="#features">Features</a>
-        <a href="#about">About</a>
+
+        <div class="tag">
+            AI-POWERED SOLAR INTELLIGENCE
+        </div>
+
+        <h1>
+            Predict the power.<br>
+            <span>Power the future.</span>
+        </h1>
+
+        <p>
+            An intelligent solar power prediction and
+            management platform combining machine learning,
+            environmental data, cloud databases and
+            interactive analytics for sustainable energy.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="login.html"
+               class="btn primary"
+               id="dashboardLink">
+
+                Launch Dashboard →
+
+            </a>
+
+            <a href="predict.html"
+               class="btn secondary">
+
+                Try Prediction
+
+            </a>
+
+        </div>
+
     </div>
-</nav>
 
-<section class="hero" id="home">
 
-    <h1>Intelligent Solar Power Prediction</h1>
+    <!-- Solar Panel Illustration -->
 
-    <p>
-        Harness the power of machine learning to estimate
-        solar energy generation, analyze environmental
-        conditions and support smarter energy planning.
-    </p>
+    <div class="illustration">
 
-    <a class="btn" href="predict.html">
-        ⚡ Start Prediction
-    </a>
+        <svg viewBox="0 0 420 260"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img"
+             aria-label="Three solar panels beneath a yellow sun">
+
+            <defs>
+
+                <linearGradient id="panelGradient"
+                                x1="0" y1="0"
+                                x2="1" y2="1">
+
+                    <stop offset="0%"
+                          stop-color="#245b76"/>
+
+                    <stop offset="100%"
+                          stop-color="#102f43"/>
+
+                </linearGradient>
+
+                <g id="solarPanel">
+
+                    <polygon
+                        points="0,0 88,0 120,100 32,100"
+                        fill="url(#panelGradient)"
+                        stroke="#559db7"
+                        stroke-width="2"/>
+
+                    <g stroke="#559db7"
+                       stroke-width="1"
+                       fill="none">
+
+                        <path d="M22 0 L54 100"/>
+                        <path d="M44 0 L76 100"/>
+                        <path d="M66 0 L98 100"/>
+
+                        <path d="M8 25 H96"/>
+                        <path d="M16 50 H104"/>
+                        <path d="M24 75 H112"/>
+
+                    </g>
+
+                    <path
+                        d="M60 100 V145 M33 145 H87"
+                        stroke="#91aaa0"
+                        stroke-width="5"
+                        fill="none"/>
+
+                </g>
+
+            </defs>
+
+            <!-- Sun -->
+
+            <circle cx="335" cy="45"
+                    r="29"
+                    fill="#facc15"/>
+
+            <g stroke="#facc15"
+               stroke-width="3"
+               stroke-linecap="round">
+
+                <path d="M335 5 V0"/>
+                <path d="M335 85 V95"/>
+                <path d="M295 45 H285"/>
+                <path d="M375 45 H385"/>
+                <path d="M306 16 L298 8"/>
+                <path d="M364 16 L372 8"/>
+                <path d="M306 74 L298 82"/>
+                <path d="M364 74 L372 82"/>
+
+            </g>
+
+            <!-- Panels -->
+
+            <use href="#solarPanel" x="15" y="95"/>
+
+            <use href="#solarPanel" x="140" y="95"/>
+
+            <use href="#solarPanel" x="265" y="95"/>
+
+            <!-- Ground -->
+
+            <path d="M5 245 H415"
+                  stroke="#39594a"
+                  stroke-width="3"/>
+
+        </svg>
+
+    </div>
 
 </section>
+
+
+<!-- Project Statistics -->
 
 <section class="stats">
 
-    <div class="card">
-        <h2>02</h2>
-        <p>Solar Plants</p>
-    </div>
-
-    <div class="card">
-        <h2>04</h2>
+    <div class="stat">
+        <h2>4</h2>
         <p>Trained ML Models</p>
     </div>
 
-    <div class="card">
-        <h2>AC / DC</h2>
-        <p>Power Prediction</p>
+    <div class="stat">
+        <h2>2</h2>
+        <p>Solar Power Plants</p>
     </div>
 
-    <div class="card">
-        <h2>ML</h2>
-        <p>Random Forest Regression</p>
+    <div class="stat">
+        <h2>2</h2>
+        <p>User Roles</p>
+    </div>
+
+    <div class="stat">
+        <h2>4</h2>
+        <p>Database CRUD Operations</p>
     </div>
 
 </section>
+
+
+<!-- Features -->
 
 <section class="section" id="features">
 
-    <h2>Platform Features</h2>
+    <div class="section-heading">
+
+        <div class="tag">PLATFORM FEATURES</div>
+
+        <h2>Intelligent Solar Management</h2>
+
+        <p>
+            An integrated platform for solar power
+            forecasting and prediction management.
+        </p>
+
+    </div>
 
     <div class="features">
 
-        <div class="feature">
-            <h3>⚡ Power Prediction</h3>
+        <article class="feature-card">
+
+            <div class="feature-icon">🧠</div>
+
+            <h3>Machine Learning Prediction</h3>
+
             <p>
-                Estimate AC and DC power generation
-                using trained Random Forest models.
+                Four trained Random Forest regression models
+                predict AC and DC power for two solar plants
+                using environmental and temporal inputs.
             </p>
+
+        </article>
+
+        <article class="feature-card">
+
+            <div class="feature-icon">🗄️</div>
+
+            <h3>Cloud Database</h3>
+
+            <p>
+                Cloud-hosted MySQL stores registered users
+                and prediction records with relational
+                database integrity.
+            </p>
+
+        </article>
+
+        <article class="feature-card">
+
+            <div class="feature-icon">🔐</div>
+
+            <h3>Secure Authentication</h3>
+
+            <p>
+                JWT authentication, password hashing and
+                role-based authorization provide controlled
+                access for administrators and operators.
+            </p>
+
+        </article>
+
+        <article class="feature-card">
+
+            <div class="feature-icon">📊</div>
+
+            <h3>Power Analytics</h3>
+
+            <p>
+                Visualize recent AC and DC power predictions,
+                prediction counts and plant-level statistics
+                through interactive dashboards.
+            </p>
+
+        </article>
+
+        <article class="feature-card">
+
+            <div class="feature-icon">☀️</div>
+
+            <h3>Plant Comparison</h3>
+
+            <p>
+                Compare average predicted AC output across
+                both solar plants and receive contextual
+                comparison recommendations.
+            </p>
+
+        </article>
+
+        <article class="feature-card">
+
+            <div class="feature-icon">📋</div>
+
+            <h3>Prediction Management</h3>
+
+            <p>
+                Create, retrieve, update and delete saved
+                predictions. Filter records by plant and
+                export prediction reports in CSV format.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- Architecture -->
+
+<section class="section" id="architecture">
+
+    <div class="section-heading">
+
+        <div class="tag">SYSTEM DESIGN</div>
+
+        <h2>System Architecture</h2>
+
+        <p>
+            Connecting the user interface, backend,
+            machine learning models and cloud database.
+        </p>
+
+    </div>
+
+    <div class="architecture">
+
+        <div class="arch-box">
+
+            <div class="feature-icon">💻</div>
+
+            <h3>Frontend</h3>
+
+            <p>
+                HTML, CSS, JavaScript<br>
+                GitHub Pages
+            </p>
+
         </div>
 
-        <div class="feature">
-            <h3>🌡 Weather Analysis</h3>
+        <div class="arrow">⇄</div>
+
+        <div class="arch-box">
+
+            <div class="feature-icon">⚙️</div>
+
+            <h3>FastAPI</h3>
+
             <p>
-                Use ambient temperature, module
-                temperature and solar irradiation
-                as prediction inputs.
+                REST API<br>
+                Render Cloud
             </p>
+
         </div>
 
-        <div class="feature">
-            <h3>🏭 Plant Comparison</h3>
+        <div class="arrow">⇄</div>
+
+        <div class="arch-box">
+
+            <div class="feature-icon">🧠</div>
+
+            <h3>ML Engine</h3>
+
             <p>
-                Compare predicted AC and DC power
-                generation across two solar plants.
+                Random Forest<br>
+                AC/DC Prediction
             </p>
+
         </div>
 
-        <div class="feature">
-            <h3>🔗 Cloud API Integration</h3>
-            <p>
-                Connect directly to the deployed
-                FastAPI backend to generate
-                machine learning predictions.
-            </p>
+    </div>
+
+    <div style="text-align:center;
+                color:#4ade80;
+                font-size:28px;
+                margin:22px 0 10px">
+
+        ↕ 
+
+    </div>
+
+    <div class="arch-box"
+         style="max-width:350px;margin:auto">
+
+        <div class="feature-icon">🗄️</div>
+
+        <h3>Cloud MySQL Database</h3>
+
+        <p>
+            User accounts and prediction history<br>
+            Accessed through the FastAPI backend
+        </p>
+
+    </div>
+
+    <div class="section-heading"
+         style="margin-top:55px">
+
+        <h2>Technology Stack</h2>
+
+    </div>
+
+    <div class="tech-grid">
+
+        <div class="tech">Python</div>
+
+        <div class="tech">Scikit-learn</div>
+
+        <div class="tech">FastAPI</div>
+
+        <div class="tech">MySQL</div>
+
+        <div class="tech">HTML / CSS</div>
+
+        <div class="tech">JavaScript</div>
+
+        <div class="tech">GitHub Pages</div>
+
+        <div class="tech">Render Cloud</div>
+
+    </div>
+
+</section>
+
+
+<!-- Stakeholder Roles -->
+
+<section class="section" id="roles">
+
+    <div class="section-heading">
+
+        <div class="tag">STAKEHOLDER ACCESS</div>
+
+        <h2>Role-Based Dashboards</h2>
+
+        <p>
+            Dedicated permissions for solar plant
+            operators and system administrators.
+        </p>
+
+    </div>
+
+    <div class="roles">
+
+        <div class="role-card">
+
+            <h3>👤 Operator</h3>
+
+            <ul>
+
+                <li>Generate solar power predictions</li>
+
+                <li>Save predictions to cloud MySQL</li>
+
+                <li>View personal prediction history</li>
+
+                <li>Edit and delete personal records</li>
+
+                <li>Analyze predicted plant output</li>
+
+                <li>Export personal CSV reports</li>
+
+            </ul>
+
+            <a href="login.html"
+               class="btn primary">
+
+                Operator Login
+
+            </a>
+
         </div>
 
-        <div class="feature">
-            <h3>🗄 Prediction History</h3>
-            <p>
-                Coming soon: store and manage previous
-                prediction records using a database.
-            </p>
-        </div>
+        <div class="role-card">
 
-        <div class="feature">
-            <h3>📊 Smart Analytics</h3>
-            <p>
-                Coming soon: interactive charts,
-                reports and condition-based
-                energy planning recommendations.
-            </p>
+            <h3>🛡️ Administrator</h3>
+
+            <ul>
+
+                <li>Access administrator dashboard</li>
+
+                <li>View predictions from all users</li>
+
+                <li>Identify prediction record owners</li>
+
+                <li>Manage prediction records</li>
+
+                <li>Analyze combined prediction data</li>
+
+                <li>Export consolidated CSV reports</li>
+
+            </ul>
+
+            <a href="login.html"
+               class="btn primary">
+
+                Admin Login
+
+            </a>
+
         </div>
 
     </div>
 
 </section>
 
-<section class="section about" id="about">
 
-    <h2>About the Project</h2>
+<!-- About -->
+
+<section class="section" id="about">
+
+    <div class="section-heading">
+
+        <div class="tag">ABOUT THE PROJECT</div>
+
+        <h2>Solar Power Prediction System</h2>
+
+    </div>
+
+    <div class="about-card">
+
+        <h3>Project Overview</h3>
+
+        <p>
+            SolarVision is a machine learning based solar
+            power prediction system developed as part of
+            the SDC-I academic project for 2026–27.
+        </p>
+
+        <p>
+            The system uses ambient temperature,
+            module temperature, irradiation and
+            date-time features to estimate AC and DC
+            power generation for two solar power plants.
+        </p>
+
+        <h3>Project Objective</h3>
+
+        <p>
+            To develop an integrated renewable energy
+            forecasting platform that combines predictive
+            machine learning with authenticated user access,
+            persistent database storage, prediction
+            management and visual analytics.
+        </p>
+
+        <h3>Future Scope</h3>
+
+        <p>
+            Integration with live weather APIs, IoT sensors,
+            additional solar plants, automated forecasting,
+            model monitoring and advanced energy management
+            systems.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- Call To Action -->
+
+<section class="cta">
+
+    <h2>Start Predicting Solar Power</h2>
 
     <p>
-        SolarVision is a machine learning-based solar
-        power prediction system designed to support
-        renewable energy planning and decision-making.
+        Explore machine learning powered forecasting
+        and intelligent solar prediction management.
     </p>
 
-    <p>
-        The system uses four Random Forest Regression
-        models to predict AC and DC power generation
-        for two solar plants.
-    </p>
+    <a href="login.html"
+       class="btn primary"
+       id="bottomDashboard">
 
-    <p>
-        The frontend is hosted on GitHub Pages
-        and connected to a FastAPI backend
-        deployed on Render Cloud.
-    </p>
+        Get Started →
 
-    <a class="btn" href="predict.html">
-        Explore Prediction Dashboard
     </a>
 
 </section>
 
+
+<!-- Footer -->
+
 <footer>
 
-    <p>☀ SolarVision | Solar Power Prediction</p>
+    <div class="logo">☀ SolarVision</div>
 
     <p>
-        Machine Learning • FastAPI • GitHub Pages • Render
+        Solar Power Prediction System<br>
+        SDC-I Project | Academic Year 2026–27
     </p>
 
-    <p>SDC-I Academic Project | 2026-27</p>
+    <div class="footer-links">
 
-    <p>Predictions are estimates, not guarantees.</p>
+        <a href="index.html">Home</a>
+
+        <a href="predict.html">Prediction</a>
+
+        <a href="login.html">Login</a>
+
+        <a href="https://github.com/Akshay07Kannan/Solar-Power-Prediction"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            GitHub
+
+        </a>
+
+        <a href="https://solar-power-prediction-pzq0.onrender.com/docs"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            API Documentation
+
+        </a>
+
+        <a href="https://solar-power-ml-predictor.streamlit.app"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            Streamlit Demo
+
+        </a>
+
+    </div>
+
+    <p>
+        Machine Learning • Renewable Energy • Cloud Computing
+    </p>
 
 </footer>
+
+
+<script>
+
+// Show dashboard links for an existing session.
+// The dashboard independently verifies authentication.
+
+const token = sessionStorage.getItem("solar_token");
+
+if (token) {
+
+    const navLogin =
+        document.getElementById("navLogin");
+
+    const dashboardLink =
+        document.getElementById("dashboardLink");
+
+    const bottomDashboard =
+        document.getElementById("bottomDashboard");
+
+    navLogin.href = "dashboard.html";
+
+    navLogin.textContent = "My Dashboard";
+
+    dashboardLink.href = "dashboard.html";
+
+    dashboardLink.textContent = "Open Dashboard →";
+
+    bottomDashboard.href = "dashboard.html";
+
+    bottomDashboard.textContent = "Go to Dashboard →";
+}
+
+</script>
 
 </body>
 </html>
