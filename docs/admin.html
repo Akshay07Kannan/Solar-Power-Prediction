@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SolarVision | Admin Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #071510;
+            color: #4ade80;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        h1 {
+            color: #facc15;
+        }
+
+        p {
+            color: #a7c4b5;
+        }
+
+        a {
+            color: #4ade80;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div>
+        <h1>☀ SolarVision</h1>
+        <p>Loading Admin Dashboard...</p>
+        <a href="dashboard.html">
+            Continue to Dashboard
+        </a>
+    </div>
+
+    <script>
+        const token = sessionStorage.getItem("solar_token");
+
+        if (!token) {
+            window.location.replace("login.html");
+        } else {
+            window.location.replace("dashboard.html");
+        }
+    </script>
+
+</body>
+</html>
