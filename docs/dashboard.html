@@ -59,6 +59,16 @@ header {
     font-size: 13px;
 }
 
+.nav-link {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nav-link:hover {
+    color: var(--yellow);
+}
+
 main {
     max-width: 1450px;
     margin: auto;
@@ -92,6 +102,7 @@ p {
     border: 1px solid var(--border);
     border-radius: 18px;
     padding: 24px;
+    min-width: 0;
 }
 
 .stat-label {
@@ -196,6 +207,10 @@ button:disabled {
 
 .success {
     color: #86efac;
+}
+
+.warning {
+    color: #fde68a;
 }
 
 .history-card {
@@ -324,6 +339,54 @@ canvas {
     overflow-wrap: anywhere;
 }
 
+/* Intelligent Environmental Analysis */
+
+.analysis-panel {
+    margin-top: 20px;
+}
+
+.analysis-item {
+    padding: 16px;
+    margin-top: 12px;
+    border-radius: 10px;
+    border-left: 4px solid;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.analysis-item h3 {
+    font-size: 15px;
+    margin: 0 0 10px;
+}
+
+.analysis-item ul {
+    padding-left: 20px;
+    margin: 0;
+}
+
+.analysis-item li + li {
+    margin-top: 8px;
+}
+
+.analysis-warning {
+    background: #302819;
+    border-color: #facc15;
+    color: #fde68a;
+}
+
+.analysis-recommendation {
+    background: #102f20;
+    border-color: #4ade80;
+    color: #bbf7d0;
+}
+
+.unit-note {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
 footer {
     text-align: center;
     color: var(--muted);
@@ -336,6 +399,7 @@ footer {
 }
 
 @media(max-width: 850px) {
+
     .layout {
         grid-template-columns: 1fr;
     }
@@ -347,9 +411,11 @@ footer {
     .stats .card {
         padding: 15px;
     }
+
 }
 
 @media(max-width: 500px) {
+
     .stats {
         grid-template-columns: 1fr;
     }
@@ -361,28 +427,51 @@ footer {
     h1 {
         font-size: 26px;
     }
+
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+
 }
+
 </style>
 </head>
 
 <body>
 
 <header>
+
     <div class="logo">☀ SolarVision</div>
 
     <div class="user-area">
+
+        <a class="nav-link" href="index.html">
+            Home
+        </a>
+
+        <a class="nav-link" href="performance.html">
+            Model Performance
+        </a>
+
         <span id="userName">Connecting...</span>
-        <span class="role" id="roleBadge">User</span>
+
+        <span class="role" id="roleBadge">
+            User
+        </span>
 
         <button class="logout" onclick="logout()">
             Logout
         </button>
+
     </div>
+
 </header>
 
 <main>
 
-    <h1 id="dashboardTitle">Operator Dashboard</h1>
+    <h1 id="dashboardTitle">
+        Operator Dashboard
+    </h1>
 
     <p id="welcomeText">
         Monitor, predict and manage solar power generation.
@@ -391,47 +480,98 @@ footer {
     <div id="globalMessage"
          class="message"
          role="status"
-         aria-live="polite"></div>
+         aria-live="polite">
+    </div>
+
 
     <!-- Statistics -->
 
     <section class="stats">
 
         <div class="card">
-            <div class="stat-label">▤ Total Predictions</div>
-            <div class="stat-value green" id="totalCount">0</div>
+
+            <div class="stat-label">
+                ▤ Total Predictions
+            </div>
+
+            <div class="stat-value green"
+                 id="totalCount">
+                0
+            </div>
+
         </div>
 
         <div class="card">
-            <div class="stat-label">⚡ Latest AC Power</div>
-            <div class="stat-value yellow" id="latestAC">—</div>
+
+            <div class="stat-label">
+                ⚡ Latest AC Power
+            </div>
+
+            <div class="stat-value yellow"
+                 id="latestAC">
+                —
+            </div>
+
+            <div class="unit-note">
+                Dataset units
+            </div>
+
         </div>
 
         <div class="card">
-            <div class="stat-label">☀ Latest DC Power</div>
-            <div class="stat-value green" id="latestDC">—</div>
+
+            <div class="stat-label">
+                ☀ Latest DC Power
+            </div>
+
+            <div class="stat-value green"
+                 id="latestDC">
+                —
+            </div>
+
+            <div class="unit-note">
+                Dataset units
+            </div>
+
         </div>
 
     </section>
 
+
     <div class="layout">
+
 
         <!-- Prediction Form -->
 
         <section class="card" id="predictionCard">
 
-            <h2 id="formHeading">☀ New Prediction</h2>
+            <h2 id="formHeading">
+                ☀ New Prediction
+            </h2>
 
-            <p>Enter environmental conditions to predict solar power.</p>
+            <p>
+                Enter environmental conditions to
+                predict solar power.
+            </p>
 
             <form id="predictionForm">
 
-                <label for="plant">Solar Plant</label>
+                <label for="plant">
+                    Solar Plant
+                </label>
 
                 <select id="plant" required>
-                    <option value="plant1">Plant 1</option>
-                    <option value="plant2">Plant 2</option>
+
+                    <option value="plant1">
+                        Plant 1
+                    </option>
+
+                    <option value="plant2">
+                        Plant 2
+                    </option>
+
                 </select>
+
 
                 <label for="ambient">
                     Ambient Temperature (°C)
@@ -445,6 +585,7 @@ footer {
                        value="28"
                        required>
 
+
                 <label for="module">
                     Module Temperature (°C)
                 </label>
@@ -456,6 +597,7 @@ footer {
                        step="any"
                        value="35"
                        required>
+
 
                 <label for="irradiation">
                     Irradiation
@@ -469,6 +611,7 @@ footer {
                        value="0.65"
                        required>
 
+
                 <label for="predictionDate">
                     Prediction Date and Time
                 </label>
@@ -477,55 +620,99 @@ footer {
                        type="datetime-local"
                        required>
 
+
                 <button type="submit"
                         class="submit"
                         id="predictBtn"
                         disabled>
+
                     Predict & Save
+
                 </button>
+
 
                 <button type="button"
                         class="secondary submit"
                         id="cancelBtn"
                         onclick="cancelEdit()"
                         hidden>
+
                     Cancel Editing
+
                 </button>
+
 
                 <div class="message"
                      id="formMessage"
                      role="status"
-                     aria-live="polite"></div>
+                     aria-live="polite">
+                </div>
 
             </form>
 
-            <!-- Prediction Result -->
 
-            <div class="result" id="resultBox" hidden>
+            <!-- Prediction Results -->
+
+            <div class="result"
+                 id="resultBox"
+                 hidden>
 
                 <h2>Prediction Results</h2>
 
                 <div class="result-grid">
 
                     <div>
-                        <div class="stat-label">AC Power</div>
+
+                        <div class="stat-label">
+                            AC Power
+                        </div>
+
                         <div class="result-number yellow"
-                             id="resultAC">0</div>
+                             id="resultAC">
+                            0
+                        </div>
+
+                        <div class="unit-note">
+                            Dataset units
+                        </div>
+
                     </div>
 
                     <div>
-                        <div class="stat-label">DC Power</div>
+
+                        <div class="stat-label">
+                            DC Power
+                        </div>
+
                         <div class="result-number green"
-                             id="resultDC">0</div>
+                             id="resultDC">
+                            0
+                        </div>
+
+                        <div class="unit-note">
+                            Dataset units
+                        </div>
+
                     </div>
 
                 </div>
 
                 <p id="resultStatus"></p>
 
+
+                <!-- Environmental Analysis -->
+
+                <div id="environmentAnalysis"
+                     class="analysis-panel"
+                     role="status"
+                     aria-live="polite"
+                     hidden>
+                </div>
+
             </div>
 
         </section>
+
 
         <!-- Analytics -->
 
@@ -533,53 +720,97 @@ footer {
 
             <h2>▥ Power Analytics</h2>
 
-            <p>AC and DC output from recent saved predictions.</p>
+            <p>
+                AC and DC output from recent saved
+                predictions.
+            </p>
 
             <div class="chart-container">
+
                 <canvas id="powerChart"
                         role="img"
                         aria-label="Recent AC and DC power predictions">
                 </canvas>
+
             </div>
 
             <div class="legend">
-                <span class="green">● DC Power</span>
-                <span class="yellow">● AC Power</span>
+
+                <span class="green">
+                    ● DC Power
+                </span>
+
+                <span class="yellow">
+                    ● AC Power
+                </span>
+
             </div>
+
 
             <h2>Plant Comparison</h2>
 
-            <p>Average predicted AC power by plant.</p>
+            <p>
+                Average predicted AC power by plant.
+            </p>
 
             <div class="plant-row">
+
                 <span>Plant 1</span>
-                <span id="plant1Value">No data</span>
+
+                <span id="plant1Value">
+                    No data
+                </span>
+
             </div>
 
             <div class="progress">
+
                 <div class="progress-fill"
                      id="plant1Bar"
-                     style="background:#4ade80"></div>
+                     style="background:#4ade80">
+                </div>
+
             </div>
 
+
             <div class="plant-row">
+
                 <span>Plant 2</span>
-                <span id="plant2Value">No data</span>
+
+                <span id="plant2Value">
+                    No data
+                </span>
+
             </div>
 
             <div class="progress">
+
                 <div class="progress-fill"
                      id="plant2Bar"
-                     style="background:#facc15"></div>
+                     style="background:#facc15">
+                </div>
+
             </div>
 
+
             <div class="insight" id="insight">
-                Save predictions to generate performance insights.
+
+                Save predictions to generate
+                performance insights.
+
             </div>
+
+            <p class="unit-note">
+                Power values use the original dataset
+                units. AC/DC ratios should not be
+                interpreted as conversion efficiency
+                without verifying measurement scales.
+            </p>
 
         </section>
 
     </div>
+
 
     <!-- Prediction History -->
 
@@ -593,49 +824,80 @@ footer {
 
                 <button class="secondary"
                         onclick="loadHistory()">
+
                     Refresh
+
                 </button>
 
                 <button onclick="exportCSV()">
+
                     ↓ Export CSV
+
                 </button>
 
             </div>
 
         </div>
 
+
         <div style="max-width:250px;margin-bottom:18px">
 
-            <label for="plantFilter">Filter by Plant</label>
+            <label for="plantFilter">
+                Filter by Plant
+            </label>
 
             <select id="plantFilter"
                     onchange="renderHistory()">
 
-                <option value="all">All Plants</option>
-                <option value="plant1">Plant 1</option>
-                <option value="plant2">Plant 2</option>
+                <option value="all">
+                    All Plants
+                </option>
+
+                <option value="plant1">
+                    Plant 1
+                </option>
+
+                <option value="plant2">
+                    Plant 2
+                </option>
 
             </select>
 
         </div>
+
 
         <div class="table-wrap">
 
             <table>
 
                 <thead>
+
                     <tr>
+
                         <th>ID</th>
-                        <th id="ownerHeading" hidden>User</th>
+
+                        <th id="ownerHeading" hidden>
+                            User
+                        </th>
+
                         <th>Plant</th>
+
                         <th>Date & Time</th>
+
                         <th>Ambient °C</th>
+
                         <th>Module °C</th>
+
                         <th>Irradiation</th>
+
                         <th>AC Power</th>
+
                         <th>DC Power</th>
+
                         <th>Actions</th>
+
                     </tr>
+
                 </thead>
 
                 <tbody id="historyBody"></tbody>
@@ -646,84 +908,229 @@ footer {
 
         <div id="historyMessage"
              class="message"
-             role="status"></div>
+             role="status"
+             aria-live="polite">
+        </div>
 
     </section>
 
 </main>
 
+
 <footer>
+
     SolarVision | Solar Power Prediction System |
     SDC-I Project 2026–27
+
 </footer>
+
 
 <script>
 
 const API =
     "https://solar-power-prediction-pzq0.onrender.com";
 
-const token = sessionStorage.getItem("solar_token");
+const token =
+    sessionStorage.getItem("solar_token");
 
 let currentUser = null;
+
 let records = [];
+
 let editingId = null;
+
 let saving = false;
+
 let historyLoading = false;
+
 let deleting = false;
 
+let displayedPredictionId = null;
+
 const $ = id => document.getElementById(id);
+
+
+// Logout
 
 function logout() {
 
     sessionStorage.removeItem("solar_token");
+
     sessionStorage.removeItem("solar_user");
 
     window.location.replace("login.html");
+
 }
+
+
+// Status Messages
 
 function showMessage(id, text, type = "") {
 
     $(id).textContent = text;
+
     $(id).className = "message " + type;
+
 }
+
+
+// Number Formatting
 
 function formatNumber(value) {
 
     if (value === null || value === undefined) {
+
         return "—";
+
     }
 
     const number = Number(value);
 
     return Number.isFinite(number)
+
         ? number.toLocaleString("en-IN", {
+
             maximumFractionDigits: 2
+
         })
+
         : "—";
+
 }
+
+
+// Plant Names
 
 function plantName(plant) {
 
     return plant === "plant1"
+
         ? "Plant 1"
+
         : plant === "plant2"
+
         ? "Plant 2"
+
         : String(plant);
+
 }
+
+
+// Local Date and Time
 
 function localDateTime() {
 
     const now = new Date();
 
     const local = new Date(
+
         now.getTime() -
+
         now.getTimezoneOffset() * 60000
+
     );
 
     return local.toISOString().slice(0, 16);
+
 }
 
 $("predictionDate").value = localDateTime();
+
+
+// Intelligent Environmental Analysis
+
+function renderEnvironmentalAnalysis(analysis) {
+
+    const panel = $("environmentAnalysis");
+
+    panel.replaceChildren();
+
+    panel.hidden = true;
+
+    if (!analysis || typeof analysis !== "object") {
+
+        return;
+
+    }
+
+    const groups = [
+
+        [
+
+            "⚠ Environmental Warning",
+
+            "analysis-warning",
+
+            analysis.warnings
+
+        ],
+
+        [
+
+            "💡 Smart Recommendations",
+
+            "analysis-recommendation",
+
+            analysis.recommendations
+
+        ]
+
+    ];
+
+    for (const [title, className, messages] of groups) {
+
+        if (!Array.isArray(messages)) {
+
+            continue;
+
+        }
+
+        const valid = messages.filter(
+
+            message =>
+
+                typeof message === "string"
+
+                && message.trim()
+
+        );
+
+        if (!valid.length) {
+
+            continue;
+
+        }
+
+        const section = document.createElement("div");
+
+        section.className =
+            "analysis-item " + className;
+
+        const heading = document.createElement("h3");
+
+        heading.textContent = title;
+
+        const list = document.createElement("ul");
+
+        for (const message of valid) {
+
+            const item = document.createElement("li");
+
+            item.textContent = message;
+
+            list.appendChild(item);
+
+        }
+
+        section.append(heading, list);
+
+        panel.appendChild(section);
+
+    }
+
+    panel.hidden = !panel.childElementCount;
+
+}
 
 
 // Authenticated API Requests
@@ -731,15 +1138,21 @@ $("predictionDate").value = localDateTime();
 async function apiRequest(path, options = {}) {
 
     if (!token) {
+
         logout();
+
         throw new Error("Please sign in.");
+
     }
 
     const controller = new AbortController();
 
     const timeout = setTimeout(
+
         () => controller.abort(),
+
         120000
+
     );
 
     try {
@@ -749,12 +1162,17 @@ async function apiRequest(path, options = {}) {
             ...options,
 
             headers: {
+
                 "Content-Type": "application/json",
+
                 "Authorization": "Bearer " + token,
+
                 ...(options.headers || {})
+
             },
 
             signal: controller.signal
+
         });
 
         if (response.status === 401) {
@@ -762,11 +1180,30 @@ async function apiRequest(path, options = {}) {
             logout();
 
             throw new Error(
+
                 "Session expired. Please sign in again."
+
             );
+
         }
 
-        const data = await response.json();
+        let data;
+
+        try {
+
+            data = await response.json();
+
+        } catch {
+
+            throw new Error(
+
+                "Unexpected server response (HTTP "
+
+                + response.status + ")."
+
+            );
+
+        }
 
         if (!response.ok) {
 
@@ -775,15 +1212,33 @@ async function apiRequest(path, options = {}) {
             if (Array.isArray(detail)) {
 
                 detail = detail.map(
-                    item => item.msg
+
+                    item =>
+
+                        (item.loc || [])
+
+                            .slice(1)
+
+                            .join(".")
+
+                        + ": " + item.msg
+
                 ).join("; ");
+
             }
 
             throw new Error(
+
                 typeof detail === "string"
+
                     ? detail
-                    : "Request failed."
+
+                    : "Request failed (HTTP "
+
+                      + response.status + ")."
+
             );
+
         }
 
         return data;
@@ -793,8 +1248,13 @@ async function apiRequest(path, options = {}) {
         if (error.name === "AbortError") {
 
             throw new Error(
-                "Server timed out. Please refresh before retrying."
+
+                "Server timed out. Please refresh "
+
+                + "before retrying."
+
             );
+
         }
 
         throw error;
@@ -802,7 +1262,9 @@ async function apiRequest(path, options = {}) {
     } finally {
 
         clearTimeout(timeout);
+
     }
+
 }
 
 
@@ -813,12 +1275,17 @@ async function initialize() {
     if (!token) {
 
         logout();
+
         return;
+
     }
 
     showMessage(
+
         "globalMessage",
+
         "Connecting to SolarVision server..."
+
     );
 
     try {
@@ -827,36 +1294,62 @@ async function initialize() {
 
         currentUser = data.user || data;
 
-        if (!["admin", "operator"].includes(currentUser.role)) {
-            throw new Error("Unrecognized user role.");
+        if (
+
+            !["admin", "operator"]
+
+                .includes(currentUser.role)
+
+        ) {
+
+            currentUser = null;
+
+            throw new Error(
+
+                "Unrecognized user role."
+
+            );
+
         }
 
         $("userName").textContent =
+
             currentUser.name;
 
         $("roleBadge").textContent =
+
             currentUser.role === "admin"
+
                 ? "Administrator"
+
                 : "Operator";
 
         if (currentUser.role === "admin") {
 
             $("dashboardTitle").textContent =
+
                 "Admin Dashboard";
 
             $("ownerHeading").hidden = false;
+
         }
 
         $("welcomeText").textContent =
+
             "Welcome, " + currentUser.name +
+
             ". Monitor and manage solar power predictions.";
 
         $("predictBtn").disabled = false;
 
         showMessage(
+
             "globalMessage",
+
             "✓ Authenticated successfully",
+
             "success"
+
         );
 
         await loadHistory();
@@ -864,24 +1357,34 @@ async function initialize() {
     } catch (error) {
 
         showMessage(
+
             "globalMessage",
+
             error.message,
+
             "error"
+
         );
+
     }
+
 }
 
 
 // CREATE and UPDATE Predictions
 
 $("predictionForm").addEventListener(
+
     "submit",
+
     async function(event) {
 
         event.preventDefault();
 
-        if (!currentUser || saving) {
+        if (!currentUser || saving || deleting) {
+
             return;
+
         }
 
         const payload = {
@@ -889,35 +1392,53 @@ $("predictionForm").addEventListener(
             plant: $("plant").value,
 
             ambient_temperature:
+
                 Number($("ambient").value),
 
             module_temperature:
+
                 Number($("module").value),
 
             irradiation:
+
                 Number($("irradiation").value),
 
             prediction_datetime:
+
                 $("predictionDate").value
+
         };
 
         const updating = editingId !== null;
 
         const path = updating
+
             ? "/history/" + editingId
+
             : "/history/";
 
         saving = true;
 
         $("predictBtn").disabled = true;
+
         $("cancelBtn").disabled = true;
 
         $("predictBtn").textContent =
+
             "Processing...";
 
+        $("resultBox").hidden = true;
+
+        renderEnvironmentalAnalysis(null);
+
         showMessage(
+
             "formMessage",
-            "Running Random Forest models..."
+
+            "Running Random Forest models and "
+
+            + "analyzing environmental conditions..."
+
         );
 
         try {
@@ -927,29 +1448,63 @@ $("predictionForm").addEventListener(
                 method: updating ? "PUT" : "POST",
 
                 body: JSON.stringify(payload)
+
             });
 
+            displayedPredictionId =
+
+                data.id ?? editingId;
+
             $("resultAC").textContent =
+
                 formatNumber(data.predicted_ac_power);
 
             $("resultDC").textContent =
+
                 formatNumber(data.predicted_dc_power);
+
+            $("resultStatus").textContent =
+
+                updating
+
+                    ? "Prediction updated in MySQL."
+
+                    : "Prediction saved to MySQL.";
+
+
+            // Display environmental analysis
+
+            renderEnvironmentalAnalysis(data.analysis);
 
             $("resultBox").hidden = false;
 
-            $("resultStatus").textContent =
-                updating
-                    ? "Prediction updated in MySQL."
-                    : "Prediction saved to MySQL.";
-
             cancelEdit();
 
+
+            // Display appropriate success or warning
+
+            const hasWarning =
+
+                data.analysis?.status === "warning";
+
             showMessage(
+
                 "formMessage",
-                updating
+
+                hasWarning
+
+                    ? "⚠ Prediction saved. Review the "
+
+                      + "environmental warnings below."
+
+                    : updating
+
                     ? "✓ Prediction updated successfully."
+
                     : "✓ Prediction saved successfully.",
-                "success"
+
+                hasWarning ? "warning" : "success"
+
             );
 
             await loadHistory();
@@ -957,9 +1512,13 @@ $("predictionForm").addEventListener(
         } catch (error) {
 
             showMessage(
+
                 "formMessage",
+
                 error.message,
+
                 "error"
+
             );
 
         } finally {
@@ -967,14 +1526,21 @@ $("predictionForm").addEventListener(
             saving = false;
 
             $("predictBtn").disabled = false;
+
             $("cancelBtn").disabled = false;
 
             $("predictBtn").textContent =
+
                 editingId !== null
+
                     ? "Update Prediction"
+
                     : "Predict & Save";
+
         }
+
     }
+
 );
 
 
@@ -983,14 +1549,19 @@ $("predictionForm").addEventListener(
 async function loadHistory() {
 
     if (!currentUser || historyLoading) {
+
         return;
+
     }
 
     historyLoading = true;
 
     showMessage(
+
         "historyMessage",
+
         "Loading predictions from MySQL..."
+
     );
 
     try {
@@ -998,54 +1569,84 @@ async function loadHistory() {
         const data = await apiRequest("/history/");
 
         const rows = Array.isArray(data)
+
             ? data
+
             : data.history;
 
         if (!Array.isArray(rows)) {
 
             throw new Error(
+
                 "Unexpected history response."
+
             );
+
         }
 
         records = rows.sort(
+
             (a, b) => Number(b.id) - Number(a.id)
+
         );
 
         renderHistory();
+
         updateStats();
+
         updateAnalytics();
 
         showMessage(
+
             "historyMessage",
+
             "✓ " + records.length +
+
             " saved prediction(s) loaded.",
+
             "success"
+
         );
 
     } catch (error) {
 
         showMessage(
+
             "historyMessage",
+
             error.message,
+
             "error"
+
         );
 
     } finally {
 
         historyLoading = false;
+
     }
+
 }
+
+
+// Filter Predictions
 
 function filteredRecords() {
 
     const filter = $("plantFilter").value;
 
     return records.filter(
+
         row => filter === "all" ||
+
         row.plant === filter
+
     );
+
 }
+
+
+// Create Table Cell Safely
 
 function addCell(tr, value) {
 
@@ -1056,7 +1657,11 @@ function addCell(tr, value) {
     tr.appendChild(td);
 
     return td;
+
 }
+
+
+// Render Prediction History
 
 function renderHistory() {
 
@@ -1071,16 +1676,21 @@ function renderHistory() {
         const tr = document.createElement("tr");
 
         const td = addCell(
+
             tr,
+
             "No predictions found."
+
         );
 
         td.colSpan =
+
             currentUser?.role === "admin" ? 10 : 9;
 
         body.appendChild(tr);
 
         return;
+
     }
 
     rows.forEach(row => {
@@ -1092,29 +1702,68 @@ function renderHistory() {
         if (currentUser?.role === "admin") {
 
             addCell(
+
                 tr,
+
                 row.user_name || row.user_id
+
             );
+
         }
 
         addCell(tr, plantName(row.plant));
 
         addCell(
+
             tr,
+
             String(row.prediction_datetime)
+
                 .replace("T", " ")
+
                 .slice(0, 16)
+
         );
 
-        addCell(tr, formatNumber(row.ambient_temperature));
+        addCell(
 
-        addCell(tr, formatNumber(row.module_temperature));
+            tr,
 
-        addCell(tr, formatNumber(row.irradiation));
+            formatNumber(row.ambient_temperature)
 
-        addCell(tr, formatNumber(row.predicted_ac_power));
+        );
 
-        addCell(tr, formatNumber(row.predicted_dc_power));
+        addCell(
+
+            tr,
+
+            formatNumber(row.module_temperature)
+
+        );
+
+        addCell(
+
+            tr,
+
+            formatNumber(row.irradiation)
+
+        );
+
+        addCell(
+
+            tr,
+
+            formatNumber(row.predicted_ac_power)
+
+        );
+
+        addCell(
+
+            tr,
+
+            formatNumber(row.predicted_dc_power)
+
+        );
 
         const td = document.createElement("td");
 
@@ -1125,13 +1774,17 @@ function renderHistory() {
         const edit = document.createElement("button");
 
         edit.textContent = "Edit";
+
         edit.className = "edit";
+
         edit.onclick = () => editPrediction(row.id);
 
         const del = document.createElement("button");
 
         del.textContent = "Delete";
+
         del.className = "delete";
+
         del.onclick = () => deletePrediction(row.id);
 
         actions.append(edit, del);
@@ -1141,7 +1794,9 @@ function renderHistory() {
         tr.appendChild(td);
 
         body.appendChild(tr);
+
     });
+
 }
 
 
@@ -1150,15 +1805,21 @@ function renderHistory() {
 function editPrediction(id) {
 
     if (saving || deleting) {
+
         return;
+
     }
 
     const row = records.find(
+
         item => Number(item.id) === Number(id)
+
     );
 
     if (!row) {
+
         return;
+
     }
 
     editingId = row.id;
@@ -1172,38 +1833,58 @@ function editPrediction(id) {
     $("irradiation").value = row.irradiation;
 
     $("predictionDate").value =
+
         String(row.prediction_datetime)
+
             .replace(" ", "T")
+
             .slice(0, 16);
 
     $("formHeading").textContent =
+
         "Edit Prediction #" + row.id;
 
     $("predictBtn").textContent =
+
         "Update Prediction";
 
     $("cancelBtn").hidden = false;
 
     $("resultBox").hidden = true;
 
+    renderEnvironmentalAnalysis(null);
+
+    displayedPredictionId = null;
+
     showMessage(
+
         "formMessage",
+
         "Editing saved prediction #" + row.id
+
     );
 
     $("predictionCard").scrollIntoView({
+
         behavior: "smooth"
+
     });
+
 }
+
+
+// Cancel Editing
 
 function cancelEdit() {
 
     editingId = null;
 
     $("formHeading").textContent =
+
         "☀ New Prediction";
 
     $("predictBtn").textContent =
+
         "Predict & Save";
 
     $("cancelBtn").hidden = true;
@@ -1211,9 +1892,11 @@ function cancelEdit() {
     $("predictionForm").reset();
 
     $("predictionDate").value =
+
         localDateTime();
 
     showMessage("formMessage", "");
+
 }
 
 
@@ -1222,14 +1905,21 @@ function cancelEdit() {
 async function deletePrediction(id) {
 
     if (saving || deleting) {
+
         return;
+
     }
 
     if (!confirm(
+
         "Delete prediction #" + id +
+
         "? This cannot be undone."
+
     )) {
+
         return;
+
     }
 
     deleting = true;
@@ -1237,34 +1927,67 @@ async function deletePrediction(id) {
     try {
 
         await apiRequest(
+
             "/history/" + id,
+
             { method: "DELETE" }
+
         );
 
         if (Number(editingId) === Number(id)) {
+
             cancelEdit();
+
+        }
+
+        if (
+
+            displayedPredictionId !== null &&
+
+            Number(displayedPredictionId) === Number(id)
+
+        ) {
+
+            $("resultBox").hidden = true;
+
+            renderEnvironmentalAnalysis(null);
+
+            displayedPredictionId = null;
+
+            showMessage("formMessage", "");
+
         }
 
         await loadHistory();
 
         showMessage(
+
             "globalMessage",
+
             "✓ Prediction #" + id + " deleted.",
+
             "success"
+
         );
 
     } catch (error) {
 
         showMessage(
+
             "historyMessage",
+
             error.message,
+
             "error"
+
         );
 
     } finally {
 
         deleting = false;
+
     }
+
 }
 
 
@@ -1273,89 +1996,149 @@ async function deletePrediction(id) {
 function updateStats() {
 
     $("totalCount").textContent =
+
         records.length;
 
     $("latestAC").textContent =
+
         records.length
-            ? formatNumber(records[0].predicted_ac_power)
+
+            ? formatNumber(
+
+                records[0].predicted_ac_power
+
+            )
+
             : "—";
 
     $("latestDC").textContent =
+
         records.length
-            ? formatNumber(records[0].predicted_dc_power)
+
+            ? formatNumber(
+
+                records[0].predicted_dc_power
+
+            )
+
             : "—";
+
+}
+
+
+// Average AC Power
+
+function averageAC(rows) {
+
+    if (!rows.length) {
+
+        return 0;
+
+    }
+
+    return rows.reduce(
+
+        (sum, row) =>
+
+            sum + Number(row.predicted_ac_power),
+
+        0
+
+    ) / rows.length;
+
 }
 
 
 // Plant Analytics
 
-function averageAC(rows) {
-
-    if (!rows.length) {
-        return 0;
-    }
-
-    return rows.reduce(
-        (sum, row) =>
-            sum + Number(row.predicted_ac_power),
-        0
-    ) / rows.length;
-}
-
 function updateAnalytics() {
 
     const plant1 = records.filter(
+
         row => row.plant === "plant1"
+
     );
 
     const plant2 = records.filter(
+
         row => row.plant === "plant2"
+
     );
 
     const avg1 = averageAC(plant1);
+
     const avg2 = averageAC(plant2);
 
     const max = Math.max(avg1, avg2, 1);
 
     $("plant1Value").textContent =
+
         plant1.length
+
             ? formatNumber(avg1)
+
             : "No data";
 
     $("plant2Value").textContent =
+
         plant2.length
+
             ? formatNumber(avg2)
+
             : "No data";
 
     $("plant1Bar").style.width =
+
         Math.max(0, avg1 / max * 100) + "%";
 
     $("plant2Bar").style.width =
+
         Math.max(0, avg2 / max * 100) + "%";
 
     if (!records.length) {
 
         $("insight").textContent =
-            "Save predictions to generate performance insights.";
+
+            "Save predictions to generate "
+
+            + "performance insights.";
 
     } else if (!plant1.length || !plant2.length) {
 
         $("insight").textContent =
-            "Recommendation: Generate predictions for both plants to enable comparison.";
+
+            "Recommendation: Generate predictions "
+
+            + "for both plants to enable comparison.";
 
     } else {
 
         const leader = avg1 === avg2
-            ? "Both plants have equal average predicted AC output."
-            : (avg1 > avg2 ? "Plant 1" : "Plant 2") +
-              " has higher average predicted AC output in the saved records.";
+
+            ? "Both plants have equal average "
+
+              + "predicted AC output."
+
+            : (avg1 > avg2 ? "Plant 1" : "Plant 2")
+
+              + " has higher average predicted "
+
+              + "AC output in the saved records.";
 
         $("insight").textContent =
+
             leader +
-            " Compare both plants under similar weather and time conditions before drawing performance conclusions.";
+
+            " Compare both plants under similar "
+
+            + "weather and time conditions before "
+
+            + "drawing performance conclusions.";
+
     }
 
     drawChart();
+
 }
 
 
@@ -1371,9 +2154,16 @@ function drawChart() {
 
     const height = 260;
 
+    if (!width || !ctx) {
+
+        return;
+
+    }
+
     const dpr = window.devicePixelRatio || 1;
 
     canvas.width = width * dpr;
+
     canvas.height = height * dpr;
 
     ctx.scale(dpr, dpr);
@@ -1391,31 +2181,47 @@ function drawChart() {
         ctx.textAlign = "center";
 
         ctx.fillText(
+
             "No prediction data available",
+
             width / 2,
+
             height / 2
+
         );
 
         return;
+
     }
 
     const left = 65;
+
     const right = 10;
+
     const top = 15;
+
     const bottom = 30;
 
     const chartWidth =
+
         Math.max(1, width - left - right);
 
     const chartHeight =
+
         height - top - bottom;
 
     const max = Math.max(
+
         1,
+
         ...rows.flatMap(row => [
+
             Number(row.predicted_ac_power),
+
             Number(row.predicted_dc_power)
+
         ])
+
     );
 
     ctx.font = "10px Arial";
@@ -1429,6 +2235,7 @@ function drawChart() {
         ctx.beginPath();
 
         ctx.moveTo(left, y);
+
         ctx.lineTo(width - right, y);
 
         ctx.stroke();
@@ -1438,52 +2245,83 @@ function drawChart() {
         ctx.textAlign = "right";
 
         ctx.fillText(
+
             formatNumber(max * (1 - i / 4)),
+
             left - 7,
+
             y + 3
+
         );
+
     }
 
     const groupWidth =
+
         chartWidth / rows.length;
 
     const barWidth =
+
         Math.min(22, groupWidth * 0.32);
 
     rows.forEach((row, index) => {
 
         const x =
+
             left + index * groupWidth +
+
             groupWidth / 2;
 
         const dcHeight =
-            Math.max(0,
+
+            Math.max(
+
+                0,
+
                 Number(row.predicted_dc_power) /
+
                 max * chartHeight
+
             );
 
         const acHeight =
-            Math.max(0,
+
+            Math.max(
+
+                0,
+
                 Number(row.predicted_ac_power) /
+
                 max * chartHeight
+
             );
 
         ctx.fillStyle = "#4ade80";
 
         ctx.fillRect(
+
             x - barWidth - 1,
+
             top + chartHeight - dcHeight,
+
             barWidth,
+
             dcHeight
+
         );
 
         ctx.fillStyle = "#facc15";
 
         ctx.fillRect(
+
             x + 1,
+
             top + chartHeight - acHeight,
+
             barWidth,
+
             acHeight
+
         );
 
         ctx.fillStyle = "#a7c4b5";
@@ -1491,11 +2329,17 @@ function drawChart() {
         ctx.textAlign = "center";
 
         ctx.fillText(
+
             "#" + row.id,
+
             x,
+
             height - 8
+
         );
+
     });
+
 }
 
 window.addEventListener("resize", drawChart);
@@ -1508,17 +2352,27 @@ function csvCell(value) {
     let text = String(value ?? "");
 
     if (
+
         typeof value === "string" &&
+
         /^[\s]*[=+\-@]/.test(text)
+
     ) {
 
         text = "'" + text;
+
     }
 
     return '"' +
+
         text.replace(/"/g, '""') +
+
         '"';
+
 }
+
+
+// Export Prediction History
 
 function exportCSV() {
 
@@ -1527,25 +2381,39 @@ function exportCSV() {
     if (!rows.length) {
 
         showMessage(
+
             "historyMessage",
+
             "No predictions available to export.",
+
             "error"
+
         );
 
         return;
+
     }
 
     const columns = [
 
         "id",
+
         "user_id",
+
         "plant",
+
         "prediction_datetime",
+
         "ambient_temperature",
+
         "module_temperature",
+
         "irradiation",
+
         "predicted_ac_power",
+
         "predicted_dc_power"
+
     ];
 
     const csv = [
@@ -1553,16 +2421,23 @@ function exportCSV() {
         columns.join(","),
 
         ...rows.map(row =>
+
             columns.map(
+
                 key => csvCell(row[key])
+
             ).join(",")
+
         )
 
     ].join("\r\n");
 
     const blob = new Blob(
+
         ["\uFEFF", csv],
+
         { type: "text/csv;charset=utf-8;" }
+
     );
 
     const url = URL.createObjectURL(blob);
@@ -1572,8 +2447,11 @@ function exportCSV() {
     link.href = url;
 
     link.download =
+
         "SolarVision_Report_" +
+
         new Date().toISOString().slice(0, 10) +
+
         ".csv";
 
     document.body.appendChild(link);
@@ -1583,16 +2461,27 @@ function exportCSV() {
     link.remove();
 
     setTimeout(
+
         () => URL.revokeObjectURL(url),
+
         1000
+
     );
 
     showMessage(
+
         "historyMessage",
+
         "✓ CSV report generated.",
+
         "success"
+
     );
+
 }
+
+
+// Start Dashboard
 
 initialize();
 
