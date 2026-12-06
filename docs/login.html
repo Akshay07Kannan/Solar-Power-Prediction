@@ -41,7 +41,7 @@ a {
 .container {
     max-width: 1200px;
     margin: auto;
-    padding: 60px 30px;
+    padding: 50px 30px;
     display: grid;
     grid-template-columns: 1.2fr 1fr;
     align-items: center;
@@ -73,11 +73,23 @@ a {
     line-height: 1.8;
 }
 
+.solar-illustration {
+    margin-top: 20px;
+    max-width: 500px;
+}
+
+.solar-illustration svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
 .features {
     display: grid;
-    gap: 14px;
-    margin-top: 30px;
+    gap: 12px;
+    margin-top: 22px;
     color: #bbf7d0;
+    font-size: 15px;
 }
 
 .card {
@@ -199,6 +211,7 @@ footer {
 }
 
 @media(max-width: 800px) {
+
     .container {
         grid-template-columns: 1fr;
         gap: 30px;
@@ -211,6 +224,10 @@ footer {
 
     .card {
         padding: 24px;
+    }
+
+    .solar-illustration {
+        max-width: 400px;
     }
 }
 </style>
@@ -225,11 +242,18 @@ footer {
 
 <main class="container">
 
-    <section class="hero">
-        <div class="tag">AI-Powered Solar Intelligence</div>
+    <!-- Left Section -->
 
-        <h1>Predict smarter.<br>
-        <span>Power the future.</span></h1>
+    <section class="hero">
+
+        <div class="tag">
+            AI-Powered Solar Intelligence
+        </div>
+
+        <h1>
+            Predict smarter.<br>
+            <span>Power the future.</span>
+        </h1>
 
         <p>
             An intelligent solar power prediction platform
@@ -237,14 +261,92 @@ footer {
             and real-time prediction management.
         </p>
 
-        <div class="features">
-            <div>✓ Random Forest prediction models</div>
-            <div>✓ Plant 1 and Plant 2 forecasting</div>
-            <div>✓ Secure cloud MySQL storage</div>
-            <div>✓ Admin and Operator dashboards</div>
-            <div>✓ Prediction history and analytics</div>
+        <!-- Solar Panel Illustration -->
+
+        <div class="solar-illustration">
+
+            <svg viewBox="0 0 380 180"
+                 xmlns="http://www.w3.org/2000/svg"
+                 role="img"
+                 aria-label="Three solar panels under the sun">
+
+                <!-- Yellow Sun -->
+
+                <circle cx="343" cy="25" r="21"
+                        fill="#facc15"/>
+
+                <!-- Solar Panel Design -->
+
+                <defs>
+                    <g id="solarPanel">
+
+                        <polygon
+                            points="0,0 78,0 108,90 30,90"
+                            fill="#153e53"
+                            stroke="#559db7"
+                            stroke-width="2"/>
+
+                        <!-- Panel Grid -->
+
+                        <g stroke="#559db7"
+                           stroke-width="1"
+                           fill="none">
+
+                            <path d="M26 0 L56 90"/>
+                            <path d="M52 0 L82 90"/>
+                            <path d="M10 30 H88"/>
+                            <path d="M20 60 H98"/>
+
+                        </g>
+
+                        <!-- Panel Stand -->
+
+                        <path
+                            d="M50 90 V128 M27 128 H73"
+                            stroke="#91aaa0"
+                            stroke-width="4"
+                            fill="none"/>
+
+                    </g>
+                </defs>
+
+                <!-- Three Solar Panels -->
+
+                <use href="#solarPanel" x="25" y="36"/>
+
+                <use href="#solarPanel" x="112" y="36"/>
+
+                <use href="#solarPanel" x="199" y="36"/>
+
+                <!-- Ground Line -->
+
+                <path d="M5 170 H375"
+                      stroke="#39594a"
+                      stroke-width="2"/>
+
+            </svg>
+
         </div>
+
+        <!-- Project Features -->
+
+        <div class="features">
+
+            <div>✓ Random Forest prediction models</div>
+
+            <div>✓ Plant 1 and Plant 2 forecasting</div>
+
+            <div>✓ Secure cloud MySQL storage</div>
+
+            <div>✓ Admin and Operator dashboards</div>
+
+            <div>✓ Prediction history and analytics</div>
+
+        </div>
+
     </section>
+
+    <!-- Right Section: Authentication -->
 
     <section class="card">
 
@@ -255,50 +357,66 @@ footer {
         </p>
 
         <div class="tabs">
-            <button type="button" id="loginTab"
-                class="active" onclick="switchMode('login')">
+
+            <button type="button"
+                    id="loginTab"
+                    class="active"
+                    onclick="switchMode('login')">
                 Login
             </button>
 
-            <button type="button" id="registerTab"
-                onclick="switchMode('register')">
+            <button type="button"
+                    id="registerTab"
+                    onclick="switchMode('register')">
                 Register
             </button>
+
         </div>
 
         <form id="authForm">
 
             <div id="nameGroup" hidden>
+
                 <label for="name">Full name</label>
-                <input id="name" type="text"
-                    maxlength="100"
-                    autocomplete="name"
-                    placeholder="Enter your full name">
+
+                <input id="name"
+                       type="text"
+                       maxlength="100"
+                       autocomplete="name"
+                       placeholder="Enter your full name">
+
             </div>
 
             <label for="email">Email address</label>
 
-            <input id="email" type="email"
-                maxlength="150"
-                autocomplete="email"
-                placeholder="Enter your email"
-                required>
+            <input id="email"
+                   type="email"
+                   maxlength="150"
+                   autocomplete="email"
+                   placeholder="Enter your email"
+                   required>
 
             <label for="password">Password</label>
 
-            <input id="password" type="password"
-                minlength="8" maxlength="128"
-                autocomplete="current-password"
-                placeholder="Enter your password"
-                required>
+            <input id="password"
+                   type="password"
+                   minlength="8"
+                   maxlength="128"
+                   autocomplete="current-password"
+                   placeholder="Enter your password"
+                   required>
 
-            <button class="submit" id="submitBtn"
-                type="submit">
+            <button class="submit"
+                    id="submitBtn"
+                    type="submit">
                 Sign in
             </button>
 
-            <div id="message" class="message"
-                role="status" aria-live="polite"></div>
+            <div id="message"
+                 class="message"
+                 role="status"
+                 aria-live="polite">
+            </div>
 
         </form>
 
@@ -322,9 +440,15 @@ const API =
 
 let mode = "login";
 
-const form = document.getElementById("authForm");
-const message = document.getElementById("message");
-const submitBtn = document.getElementById("submitBtn");
+const form =
+    document.getElementById("authForm");
+
+const message =
+    document.getElementById("message");
+
+const submitBtn =
+    document.getElementById("submitBtn");
+
 
 function switchMode(newMode) {
 
@@ -339,10 +463,14 @@ function switchMode(newMode) {
         registering;
 
     document.getElementById("password").autocomplete =
-        registering ? "new-password" : "current-password";
+        registering
+        ? "new-password"
+        : "current-password";
 
     document.getElementById("heading").textContent =
-        registering ? "Create account" : "Welcome back";
+        registering
+        ? "Create account"
+        : "Welcome back";
 
     document.getElementById("subtitle").textContent =
         registering
@@ -350,7 +478,9 @@ function switchMode(newMode) {
         : "Sign in to your solar dashboard";
 
     submitBtn.textContent =
-        registering ? "Create account" : "Sign in";
+        registering
+        ? "Create account"
+        : "Sign in";
 
     document.getElementById("loginTab")
         .classList.toggle("active", !registering);
@@ -360,6 +490,7 @@ function switchMode(newMode) {
 
     message.textContent = "";
 }
+
 
 form.addEventListener("submit", async function(event) {
 
@@ -373,27 +504,35 @@ form.addEventListener("submit", async function(event) {
     const password =
         document.getElementById("password").value;
 
-    const payload = { email, password };
+    const payload = {
+        email,
+        password
+    };
 
     if (requestMode === "register") {
+
         payload.name =
             document.getElementById("name").value.trim();
+
     }
 
     submitBtn.disabled = true;
 
     document.getElementById("loginTab").disabled = true;
+
     document.getElementById("registerTab").disabled = true;
 
     submitBtn.textContent = "Please wait...";
 
     message.className = "message";
+
     message.textContent = "Connecting to server...";
 
     const controller = new AbortController();
 
     const timeout = setTimeout(
-        () => controller.abort(), 120000
+        () => controller.abort(),
+        120000
     );
 
     try {
@@ -402,10 +541,13 @@ form.addEventListener("submit", async function(event) {
             API + "/auth/" + requestMode,
             {
                 method: "POST",
+
                 headers: {
                     "Content-Type": "application/json"
                 },
+
                 body: JSON.stringify(payload),
+
                 signal: controller.signal
             }
         );
@@ -413,11 +555,13 @@ form.addEventListener("submit", async function(event) {
         const data = await response.json();
 
         if (!response.ok) {
+
             throw new Error(
                 typeof data.detail === "string"
                 ? data.detail
                 : "Please check your input details."
             );
+
         }
 
         if (requestMode === "register") {
@@ -432,11 +576,13 @@ form.addEventListener("submit", async function(event) {
         } else {
 
             sessionStorage.setItem(
-                "solar_token", data.access_token
+                "solar_token",
+                data.access_token
             );
 
             sessionStorage.setItem(
-                "solar_user", JSON.stringify(data.user)
+                "solar_user",
+                JSON.stringify(data.user)
             );
 
             message.className = "message success";
@@ -448,6 +594,7 @@ form.addEventListener("submit", async function(event) {
                 data.user.role === "admin"
                 ? "admin.html"
                 : "dashboard.html";
+
         }
 
     } catch (error) {
@@ -466,12 +613,14 @@ form.addEventListener("submit", async function(event) {
         submitBtn.disabled = false;
 
         document.getElementById("loginTab").disabled = false;
+
         document.getElementById("registerTab").disabled = false;
 
         submitBtn.textContent =
             mode === "register"
             ? "Create account"
             : "Sign in";
+
     }
 
 });
