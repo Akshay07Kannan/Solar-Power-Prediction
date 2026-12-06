@@ -4,13 +4,13 @@ from pydantic import BaseModel
 from pathlib import Path
 from database import get_db_connection
 from auth import router as auth_router
-import joblib
+from history import router as history_router
 import pandas as pd
 import logging
 
 app = FastAPI(
     title="Solar Power Prediction API",
-    version="1.3"
+    version="1.4"
 )
 
 # Allow GitHub Pages frontend to access FastAPI
@@ -20,23 +20,18 @@ app.add_middleware(
         "https://akshay07kannan.github.io"
     ],
     allow_credentials=False,
-    allow_methods=["GET", "POST"],
+    allow_methods=["GET", "POST", "PUT", "DELETE"],
     allow_headers=["*"]
 )
 
 # Register authentication routes
 app.include_router(auth_router)
 
-# Load trained ML models
-MODEL_DIR = Path(__file__).resolve().parent / "saved_models"
+# Register prediction history and CRUD routes
+app.include_router(history_router)
 
-models = joblib.load(
-    MODEL_DIR / "solar_power_models_compressed.pkl"
-)
-
-features = joblib.load(
-    MODEL_DIR / "model_features.pkl"
-)
+# Reuse trained ML models from history.py
+from history import models, features
 
 
 # Prediction input schema
