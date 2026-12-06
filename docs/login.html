@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SolarVision | Login</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #071510;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+header {
+    padding: 24px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #254437;
+}
+
+.logo {
+    color: #facc15;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+a {
+    color: #86efac;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 60px 30px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.tag {
+    display: inline-block;
+    background: #123d28;
+    color: #86efac;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.12;
+    margin: 25px 0;
+}
+
+.hero h1 span {
+    color: #4ade80;
+}
+
+.hero p {
+    color: #a7c4b5;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.features {
+    display: grid;
+    gap: 14px;
+    margin-top: 30px;
+    color: #bbf7d0;
+}
+
+.card {
+    background: #10271e;
+    border: 1px solid #284b3a;
+    border-radius: 22px;
+    padding: 32px;
+    box-shadow: 0 20px 60px #0005;
+}
+
+.card h2 {
+    font-size: 30px;
+    margin: 0 0 10px;
+}
+
+.subtitle {
+    color: #a7c4b5;
+    margin-bottom: 25px;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    background: #071510;
+    padding: 6px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.tabs button {
+    flex: 1;
+    background: transparent;
+    color: #a7c4b5;
+    margin: 0;
+}
+
+.tabs button.active {
+    background: #16a34a;
+    color: white;
+}
+
+label {
+    display: block;
+    margin: 16px 0 8px;
+    font-size: 14px;
+    color: #d1e7da;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #39594a;
+    background: #071510;
+    color: white;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: 2px solid #4ade80;
+}
+
+button {
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.submit {
+    background: #16a34a;
+    color: white;
+    width: 100%;
+    margin-top: 24px;
+}
+
+.submit:hover {
+    background: #15803d;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.message {
+    margin-top: 18px;
+    line-height: 1.5;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.error {
+    color: #fca5a5;
+}
+
+.success {
+    color: #86efac;
+}
+
+.security {
+    text-align: center;
+    font-size: 12px;
+    color: #a7c4b5;
+    margin-top: 22px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+footer {
+    text-align: center;
+    color: #a7c4b5;
+    padding: 25px;
+    font-size: 13px;
+}
+
+@media(max-width: 800px) {
+    .container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 30px 20px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .card {
+        padding: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">☀ SolarVision</div>
+    <a href="index.html">← Home</a>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="tag">AI-Powered Solar Intelligence</div>
+
+        <h1>Predict smarter.<br>
+        <span>Power the future.</span></h1>
+
+        <p>
+            An intelligent solar power prediction platform
+            combining machine learning, cloud databases
+            and real-time prediction management.
+        </p>
+
+        <div class="features">
+            <div>✓ Random Forest prediction models</div>
+            <div>✓ Plant 1 and Plant 2 forecasting</div>
+            <div>✓ Secure cloud MySQL storage</div>
+            <div>✓ Admin and Operator dashboards</div>
+            <div>✓ Prediction history and analytics</div>
+        </div>
+    </section>
+
+    <section class="card">
+
+        <h2 id="heading">Welcome back</h2>
+
+        <p class="subtitle" id="subtitle">
+            Sign in to your solar dashboard
+        </p>
+
+        <div class="tabs">
+            <button type="button" id="loginTab"
+                class="active" onclick="switchMode('login')">
+                Login
+            </button>
+
+            <button type="button" id="registerTab"
+                onclick="switchMode('register')">
+                Register
+            </button>
+        </div>
+
+        <form id="authForm">
+
+            <div id="nameGroup" hidden>
+                <label for="name">Full name</label>
+                <input id="name" type="text"
+                    maxlength="100"
+                    autocomplete="name"
+                    placeholder="Enter your full name">
+            </div>
+
+            <label for="email">Email address</label>
+
+            <input id="email" type="email"
+                maxlength="150"
+                autocomplete="email"
+                placeholder="Enter your email"
+                required>
+
+            <label for="password">Password</label>
+
+            <input id="password" type="password"
+                minlength="8" maxlength="128"
+                autocomplete="current-password"
+                placeholder="Enter your password"
+                required>
+
+            <button class="submit" id="submitBtn"
+                type="submit">
+                Sign in
+            </button>
+
+            <div id="message" class="message"
+                role="status" aria-live="polite"></div>
+
+        </form>
+
+        <div class="security">
+            🔒 Secure JWT authentication
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    SolarVision | Solar Power Prediction System |
+    SDC-I Project 2026–27
+</footer>
+
+<script>
+
+const API =
+    "https://solar-power-prediction-pzq0.onrender.com";
+
+let mode = "login";
+
+const form = document.getElementById("authForm");
+const message = document.getElementById("message");
+const submitBtn = document.getElementById("submitBtn");
+
+function switchMode(newMode) {
+
+    mode = newMode;
+
+    const registering = mode === "register";
+
+    document.getElementById("nameGroup").hidden =
+        !registering;
+
+    document.getElementById("name").required =
+        registering;
+
+    document.getElementById("password").autocomplete =
+        registering ? "new-password" : "current-password";
+
+    document.getElementById("heading").textContent =
+        registering ? "Create account" : "Welcome back";
+
+    document.getElementById("subtitle").textContent =
+        registering
+        ? "Join the solar intelligence platform"
+        : "Sign in to your solar dashboard";
+
+    submitBtn.textContent =
+        registering ? "Create account" : "Sign in";
+
+    document.getElementById("loginTab")
+        .classList.toggle("active", !registering);
+
+    document.getElementById("registerTab")
+        .classList.toggle("active", registering);
+
+    message.textContent = "";
+}
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const requestMode = mode;
+
+    const email =
+        document.getElementById("email").value.trim();
+
+    const password =
+        document.getElementById("password").value;
+
+    const payload = { email, password };
+
+    if (requestMode === "register") {
+        payload.name =
+            document.getElementById("name").value.trim();
+    }
+
+    submitBtn.disabled = true;
+
+    document.getElementById("loginTab").disabled = true;
+    document.getElementById("registerTab").disabled = true;
+
+    submitBtn.textContent = "Please wait...";
+
+    message.className = "message";
+    message.textContent = "Connecting to server...";
+
+    const controller = new AbortController();
+
+    const timeout = setTimeout(
+        () => controller.abort(), 120000
+    );
+
+    try {
+
+        const response = await fetch(
+            API + "/auth/" + requestMode,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(payload),
+                signal: controller.signal
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                typeof data.detail === "string"
+                ? data.detail
+                : "Please check your input details."
+            );
+        }
+
+        if (requestMode === "register") {
+
+            switchMode("login");
+
+            message.className = "message success";
+
+            message.textContent =
+                "Registration successful! Please sign in.";
+
+        } else {
+
+            sessionStorage.setItem(
+                "solar_token", data.access_token
+            );
+
+            sessionStorage.setItem(
+                "solar_user", JSON.stringify(data.user)
+            );
+
+            message.className = "message success";
+
+            message.textContent =
+                "Login successful! Redirecting...";
+
+            window.location.href =
+                data.user.role === "admin"
+                ? "admin.html"
+                : "dashboard.html";
+        }
+
+    } catch (error) {
+
+        message.className = "message error";
+
+        message.textContent =
+            error.name === "AbortError"
+            ? "Server timed out. Please try again."
+            : error.message;
+
+    } finally {
+
+        clearTimeout(timeout);
+
+        submitBtn.disabled = false;
+
+        document.getElementById("loginTab").disabled = false;
+        document.getElementById("registerTab").disabled = false;
+
+        submitBtn.textContent =
+            mode === "register"
+            ? "Create account"
+            : "Sign in";
+    }
+
+});
+
+</script>
+
+</body>
+</html>
