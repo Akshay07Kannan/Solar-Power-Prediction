@@ -1,67 +1,132 @@
 import datetime as dt
-from pathlib import Path
-
-import joblib
 import numpy as np
-import pandas as pd
+import requests
 import streamlit as st
 
-st.set_page_config(page_title='Solar Power Predictor', page_icon='☀️', layout='centered')
+API_URL = "https://solar-power-prediction-pzq0.onrender.com/predict"
 
-BASE_DIR = Path(__file__).resolve().parent
-MODEL_PATH = BASE_DIR / 'saved_models' / 'solar_power_model.joblib'
+st.set_page_config(
+    page_title="Solar Power Predictor",
+    page_icon="☀️",
+    layout="centered"
+)
 
-@st.cache_resource
-def load_model():
-    return joblib.load(MODEL_PATH)
+st.title("☀️ Solar Power Generation Prediction")
 
-st.title('☀️ Solar Power Generation Prediction')
-st.write('Predict total AC power output using solar plant weather conditions and time.')
+st.write(
+    "Predict AC and DC solar power using "
+    "trained Random Forest models."
+)
 
-if not MODEL_PATH.exists():
-    st.error('Model file not found. Put solar_power_model.joblib inside the saved_models folder.')
-    st.stop()
-
-try:
-    model = load_model()
-except Exception as exc:
-    st.error(f'Could not load the trained model: {exc}')
-    st.stop()
-
-plant_name = st.selectbox('Select solar plant', ['Plant 1', 'Plant 2'])
-plant_id = {'Plant 1': '4135001', 'Plant 2': '4136001'}[plant_name]
+plant = st.selectbox(
+    "Select Solar Plant",
+    ["Plant 1", "Plant 2"]
+)
 
 col1, col2 = st.columns(2)
+
 with col1:
-    ambient = st.number_input('Ambient temperature (°C)', value=28.0, step=0.5)
-    irradiation = st.number_input('Irradiation (dataset units)', min_value=0.0, value=0.65, step=0.05, format='%.3f')
+    ambient = st.number_input(
+        "Ambient Temperature (°C)",
+        value=28.0,
+        step=0.5
+    )
+
+    irradiation = st.number_input(
+        "Irradiation (dataset units)",
+        min_value=0.0,
+        value=0.65,
+        step=0.05
+    )
+
 with col2:
-    module = st.number_input('Module temperature (°C)', value=35.0, step=0.5)
-    date_value = st.date_input('Prediction date', value=dt.date(2020, 6, 1))
+    module = st.number_input(
+        "Module Temperature (°C)",
+        value=35.0,
+        step=0.5
+    )
 
-time_value = st.time_input('Prediction time', value=dt.time(12, 0))
+    date_value = st.date_input(
+        "Prediction Date",
+        value=dt.date(2020, 6, 1)
+    )
 
-if st.button('Predict Solar Power', type='primary', use_container_width=True):
-    hour = time_value.hour + time_value.minute / 60 + time_value.second / 3600
-    day_of_year = date_value.timetuple().tm_yday
-    row = pd.DataFrame([{
-        'AMBIENT_TEMPERATURE': ambient,
-        'MODULE_TEMPERATURE': module,
-        'IRRADIATION': irradiation,
-        'HOUR_SIN': np.sin(2 * np.pi * hour / 24),
-        'HOUR_COS': np.cos(2 * np.pi * hour / 24),
-        'DAY_SIN': np.sin(2 * np.pi * day_of_year / 366),
-        'DAY_COS': np.cos(2 * np.pi * day_of_year / 366),
-        'PLANT_ID': plant_id,
-    }])
+time_value = st.time_input(
+    "Prediction Time",
+    value=dt.time(12, 0)
+)
+
+if st.button(
+    "Predict Solar Power",
+    type="primary",
+    use_container_width=True
+):
+
+    hour = time_value.hour
+    minute = time_value.minute
+    day = date_value.timetuple().tm_yday
+
+    fractional_hour = hour + minute / 60
+
+    data = {
+        "AMBIENT_TEMPERATURE": ambient,
+        "MODULE_TEMPERATURE": module,
+        "IRRADIATION": irradiation,
+        "HOUR": hour,
+        "MINUTE": minute,
+        "MONTH": date_value.month,
+        "DAY_OF_YEAR": day,
+        "HOUR_SIN": float(np.sin(
+            2 * np.pi * fractional_hour / 24
+        )),
+        "HOUR_COS": float(np.cos(
+            2 * np.pi * fractional_hour / 24
+        )),
+        "DOY_SIN": float(np.sin(
+            2 * np.pi * day / 366
+        )),
+        "DOY_COS": float(np.cos(
+            2 * np.pi * day / 366
+        ))
+    }
+
     try:
-        prediction = float(model.predict(row)[0])
-        st.metric('Predicted total AC power (dataset units)', f'{max(0.0, prediction):,.2f}')
-        st.caption('Negative model predictions are displayed as zero because physical power output cannot be negative. Units depend on the source dataset; do not assume kW without verification.')
-        with st.expander('Show model input features'):
-            st.dataframe(row, use_container_width=True)
-    except Exception as exc:
-        st.error(f'Prediction failed: {exc}')
+        with st.spinner("Predicting solar power..."):
+            response = requests.post(
+                API_URL,
+                json=data,
+                timeout=120
+            )
+
+            response.raise_for_status()
+            predictions = response.json()["predictions"]
+
+        prefix = "plant1" if plant == "Plant 1" else "plant2"
+
+        dc = predictions[f"{prefix}_dc"]
+        ac = predictions[f"{prefix}_ac"]
+
+        st.success("Prediction Successful!")
+
+        c1, c2 = st.columns(2)
+
+        c1.metric("Predicted DC Power", f"{dc:,.2f}")
+        c2.metric("Predicted AC Power", f"{ac:,.2f}")
+
+        st.caption("Power values are in dataset units.")
+
+        with st.expander("View All Model Predictions"):
+            st.json(predictions)
+
+    except Exception as e:
+        st.error(f"Prediction failed: {e}")
 
 st.divider()
-st.caption('Model: Histogram Gradient Boosting Regression | Historical evaluation R²: 0.9637 | Predictions are estimates, not guarantees.')
+
+st.caption(
+    "Random Forest | FastAPI | Render Cloud"
+)
+
+st.caption(
+    "Predictions are estimates, not guarantees."
+)
