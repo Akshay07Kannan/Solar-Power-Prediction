@@ -1,14 +1,15 @@
-
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from pathlib import Path
+from database import get_db_connection
 import joblib
 import pandas as pd
+import logging
 
 app = FastAPI(
     title="Solar Power Prediction API",
-    version="1.1"
+    version="1.2"
 )
 
 # Allow GitHub Pages frontend to access FastAPI
@@ -22,6 +23,7 @@ app.add_middleware(
     allow_headers=["*"]
 )
 
+# Load trained ML models
 MODEL_DIR = Path(__file__).resolve().parent / "saved_models"
 
 models = joblib.load(
@@ -33,6 +35,7 @@ features = joblib.load(
 )
 
 
+# Prediction input schema
 class PredictionInput(BaseModel):
     AMBIENT_TEMPERATURE: float
     MODULE_TEMPERATURE: float
@@ -47,6 +50,7 @@ class PredictionInput(BaseModel):
     DOY_COS: float
 
 
+# Home endpoint
 @app.get("/")
 def home():
     return {
@@ -54,6 +58,7 @@ def home():
     }
 
 
+# ML model health check
 @app.get("/health")
 def health_check():
     return {
@@ -62,6 +67,7 @@ def health_check():
     }
 
 
+# Solar power prediction
 @app.post("/predict")
 def predict(data: PredictionInput):
     input_df = pd.DataFrame([data.model_dump()])
@@ -75,3 +81,38 @@ def predict(data: PredictionInput):
         )
 
     return {"predictions": predictions}
+
+
+# MySQL database health check
+@app.get("/db-health")
+def database_health():
+    connection = None
+    cursor = None
+
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+
+        cursor.execute("SELECT DATABASE(), VERSION()")
+        result = cursor.fetchone()
+
+        return {
+            "status": "connected",
+            "database": result[0],
+            "mysql_version": result[1]
+        }
+
+    except Exception:
+        logging.exception("Database connection failed")
+
+        raise HTTPException(
+            status_code=503,
+            detail="Database connection failed"
+        )
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+
+        if connection is not None:
+            connection.close()
