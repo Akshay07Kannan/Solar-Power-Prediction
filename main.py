@@ -3,15 +3,14 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from pathlib import Path
 from database import get_db_connection
+from auth import router as auth_router
 import joblib
 import pandas as pd
 import logging
-from auth import router as auth_router
 
-app.include_router(auth_router)
 app = FastAPI(
     title="Solar Power Prediction API",
-    version="1.2"
+    version="1.3"
 )
 
 # Allow GitHub Pages frontend to access FastAPI
@@ -24,6 +23,9 @@ app.add_middleware(
     allow_methods=["GET", "POST"],
     allow_headers=["*"]
 )
+
+# Register authentication routes
+app.include_router(auth_router)
 
 # Load trained ML models
 MODEL_DIR = Path(__file__).resolve().parent / "saved_models"
