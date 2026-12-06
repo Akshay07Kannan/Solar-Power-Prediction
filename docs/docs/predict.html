@@ -1,0 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SolarVision | Prediction Dashboard</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f5f2;
+    color: #18352c;
+}
+
+nav {
+    background: #102b26;
+    padding: 22px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #facc15;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+nav a:hover {
+    color: #facc15;
+}
+
+.header {
+    background: linear-gradient(135deg, #102b26, #176749);
+    color: white;
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.header p {
+    margin-top: 12px;
+    color: #d1fae5;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: white;
+    padding: 28px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #0000000d;
+    margin-bottom: 24px;
+}
+
+.card h2 {
+    margin-bottom: 24px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5d1;
+    border-radius: 8px;
+    font-size: 16px;
+    background: #f8faf9;
+    color: #18352c;
+}
+
+input:focus, select:focus {
+    outline: 2px solid #176749;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 9px;
+    background: #176749;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 25px;
+}
+
+button:hover {
+    background: #102b26;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.metric {
+    background: #e5f4eb;
+    padding: 25px;
+    border-radius: 12px;
+    border-left: 5px solid #176749;
+}
+
+.metric h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.metric h1 {
+    color: #176749;
+    font-size: clamp(23px, 4vw, 34px);
+    overflow-wrap: anywhere;
+}
+
+.metric p {
+    margin-top: 10px;
+    color: #52645b;
+    font-size: 13px;
+}
+
+.status {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    display: none;
+    line-height: 1.6;
+}
+
+.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.loading {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 15px 8px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8e4;
+}
+
+th {
+    background: #176749;
+    color: white;
+}
+
+.note {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 18px;
+    line-height: 1.7;
+}
+
+footer {
+    background: #102b26;
+    color: #d1fae5;
+    text-align: center;
+    padding: 25px;
+    line-height: 1.8;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">☀ SolarVision</div>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="predict.html">Prediction</a>
+        <a href="index.html#about">About</a>
+    </div>
+</nav>
+
+<section class="header">
+    <h1>Solar Power Prediction Dashboard</h1>
+    <p>Machine learning-powered solar energy estimation</p>
+</section>
+
+<main class="container">
+
+    <section class="card">
+
+        <h2>⚙ Prediction Parameters</h2>
+
+        <form id="predictionForm">
+
+            <div class="form-grid">
+
+                <div>
+                    <label for="plant">Select Solar Plant</label>
+                    <select id="plant">
+                        <option value="plant1">Plant 1</option>
+                        <option value="plant2">Plant 2</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="ambient">Ambient Temperature (°C)</label>
+                    <input type="number" id="ambient"
+                           value="28" step="any" required>
+                </div>
+
+                <div>
+                    <label for="module">Module Temperature (°C)</label>
+                    <input type="number" id="module"
+                           value="35" step="any" required>
+                </div>
+
+                <div>
+                    <label for="irradiation">Solar Irradiation</label>
+                    <input type="number" id="irradiation"
+                           value="0.65" min="0"
+                           step="any" required>
+                </div>
+
+                <div>
+                    <label for="date">Prediction Date</label>
+                    <input type="date" id="date"
+                           value="2020-06-01" required>
+                </div>
+
+                <div>
+                    <label for="time">Prediction Time</label>
+                    <input type="time" id="time"
+                           value="12:00" required>
+                </div>
+
+            </div>
+
+            <button type="submit" id="predictButton">
+                ⚡ Predict Solar Power
+            </button>
+
+        </form>
+
+        <div id="status" class="status"
+             role="status" aria-live="polite"></div>
+
+    </section>
+
+    <section class="card" id="resultSection" hidden>
+
+        <h2 id="resultTitle">Prediction Results</h2>
+
+        <div class="results">
+
+            <div class="metric">
+                <h3>⚡ Predicted DC Power</h3>
+                <h1 id="dcPower">--</h1>
+                <p>Dataset units</p>
+            </div>
+
+            <div class="metric">
+                <h3>🔋 Predicted AC Power</h3>
+                <h1 id="acPower">--</h1>
+                <p>Dataset units</p>
+            </div>
+
+        </div>
+
+        <h2>Plant Comparison</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Solar Plant</th>
+                    <th>DC Power</th>
+                    <th>AC Power</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Plant 1</td>
+                    <td id="p1dc">--</td>
+                    <td id="p1ac">--</td>
+                </tr>
+
+                <tr>
+                    <td>Plant 2</td>
+                    <td id="p2dc">--</td>
+                    <td id="p2ac">--</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p class="note">
+            Predictions are estimates generated using
+            trained Random Forest models. All power
+            values are expressed in dataset units.
+        </p>
+
+    </section>
+
+    <section class="card">
+        <h2>About the Prediction Engine</h2>
+
+        <p class="note">
+            SolarVision uses four trained Random Forest
+            Regression models to estimate AC and DC
+            power generation for two solar plants.
+            Environmental and time-based features are
+            processed through the FastAPI backend.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <p>SolarVision | Intelligent Solar Energy Management</p>
+    <p>Random Forest • FastAPI • Render • GitHub Pages</p>
+    <p>SDC-I Academic Project | 2026-27</p>
+</footer>
+
+<script>
+
+const API_URL =
+    "https://solar-power-prediction-pzq0.onrender.com/predict";
+
+const get = id => document.getElementById(id);
+
+function formatNumber(value) {
+    return Number(value).toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+function showStatus(message, type) {
+    const status = get("status");
+    status.textContent = message;
+    status.className = "status " + type;
+    status.style.display = "block";
+}
+
+get("predictionForm").addEventListener(
+    "submit", async function(event) {
+
+    event.preventDefault();
+
+    const button = get("predictButton");
+
+    button.disabled = true;
+    button.textContent = "Predicting...";
+
+    get("resultSection").hidden = true;
+
+    showStatus(
+        "Connecting to the ML prediction server. " +
+        "Please wait; the server may take time to wake up.",
+        "loading"
+    );
+
+    const controller = new AbortController();
+
+    const timeout = setTimeout(
+        () => controller.abort(), 120000
+    );
+
+    try {
+
+        const plant = get("plant").value;
+
+        const ambient = Number(get("ambient").value);
+        const module = Number(get("module").value);
+        const irradiation = Number(get("irradiation").value);
+
+        const [year, month, date] =
+            get("date").value.split("-").map(Number);
+
+        const [hour, minute] =
+            get("time").value.split(":").map(Number);
+
+        const dayOfYear = Math.floor(
+            (
+                Date.UTC(year, month - 1, date) -
+                Date.UTC(year, 0, 1)
+            ) / 86400000
+        ) + 1;
+
+        const fractionalHour = hour + minute / 60;
+
+        const data = {
+            AMBIENT_TEMPERATURE: ambient,
+            MODULE_TEMPERATURE: module,
+            IRRADIATION: irradiation,
+            HOUR: hour,
+            MINUTE: minute,
+            MONTH: month,
+            DAY_OF_YEAR: dayOfYear,
+
+            HOUR_SIN: Math.sin(
+                2 * Math.PI * fractionalHour / 24
+            ),
+
+            HOUR_COS: Math.cos(
+                2 * Math.PI * fractionalHour / 24
+            ),
+
+            DOY_SIN: Math.sin(
+                2 * Math.PI * dayOfYear / 366
+            ),
+
+            DOY_COS: Math.cos(
+                2 * Math.PI * dayOfYear / 366
+            )
+        };
+
+        const response = await fetch(API_URL, {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(data),
+            signal: controller.signal
+        });
+
+        if (!response.ok) {
+            throw new Error(
+                "Server returned HTTP " + response.status
+            );
+        }
+
+        const result = await response.json();
+
+        const p = result.predictions;
+
+        const keys = [
+            "plant1_dc", "plant1_ac",
+            "plant2_dc", "plant2_ac"
+        ];
+
+        if (!p || !keys.every(
+            key => Number.isFinite(p[key])
+        )) {
+            throw new Error("Invalid prediction response.");
+        }
+
+        get("dcPower").textContent =
+            formatNumber(p[plant + "_dc"]);
+
+        get("acPower").textContent =
+            formatNumber(p[plant + "_ac"]);
+
+        get("p1dc").textContent =
+            formatNumber(p.plant1_dc);
+
+        get("p1ac").textContent =
+            formatNumber(p.plant1_ac);
+
+        get("p2dc").textContent =
+            formatNumber(p.plant2_dc);
+
+        get("p2ac").textContent =
+            formatNumber(p.plant2_ac);
+
+        get("resultTitle").textContent =
+            "Prediction Results — " +
+            (plant === "plant1" ? "Plant 1" : "Plant 2");
+
+        get("resultSection").hidden = false;
+
+        showStatus(
+            "✓ Prediction Successful!",
+            "success"
+        );
+
+        get("resultSection").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    } catch (error) {
+
+        showStatus(
+            error.name === "AbortError"
+            ? "The server took too long to respond. Please retry."
+            : "Prediction failed: " + error.message,
+            "error"
+        );
+
+    } finally {
+
+        clearTimeout(timeout);
+
+        button.disabled = false;
+
+        button.textContent = "⚡ Predict Solar Power";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
