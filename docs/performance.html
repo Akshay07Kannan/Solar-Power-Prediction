@@ -1,0 +1,1036 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Model Performance | SolarVision</title>
+
+<style>
+:root {
+    --bg: #071510;
+    --card: #10271e;
+    --border: #284b3a;
+    --green: #16a34a;
+    --light: #4ade80;
+    --yellow: #facc15;
+    --muted: #a7c4b5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #071510;
+    border-bottom: 1px solid var(--border);
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    color: var(--yellow);
+    font-size: 26px;
+    font-weight: bold;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+nav a {
+    color: #d1e7da;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--light);
+}
+
+.btn {
+    display: inline-block;
+    background: var(--green);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+main {
+    max-width: 1300px;
+    margin: auto;
+    padding: 45px 5%;
+}
+
+.tag {
+    display: inline-block;
+    background: #123d28;
+    color: #86efac;
+    padding: 9px 15px;
+    border-radius: 25px;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    margin: 20px 0 10px;
+}
+
+h2 {
+    font-size: 25px;
+    margin-top: 0;
+}
+
+p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.section {
+    margin-top: 35px;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+}
+
+.metric-card h3 {
+    font-size: 15px;
+    color: var(--muted);
+    margin-top: 0;
+}
+
+.metric-value {
+    font-size: 35px;
+    font-weight: bold;
+    color: var(--light);
+    margin: 15px 0;
+}
+
+.metric-label {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.two-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.chart-row {
+    margin: 22px 0;
+}
+
+.chart-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 9px;
+    font-size: 14px;
+}
+
+.track {
+    background: #284b3a;
+    height: 15px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.bar {
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #15803d,
+        #4ade80
+    );
+    border-radius: 10px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+th, td {
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background: #123d28;
+    color: #86efac;
+}
+
+td {
+    color: #d1e7da;
+}
+
+tbody tr:hover {
+    background: #163528;
+}
+
+.highlight {
+    color: var(--light);
+    font-weight: bold;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.feature {
+    background: #123d28;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    color: #bbf7d0;
+    font-size: 14px;
+}
+
+.flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.flow-box {
+    flex: 1;
+    min-width: 130px;
+    padding: 20px 12px;
+    background: #123d28;
+    border: 1px solid #39594a;
+    border-radius: 12px;
+    text-align: center;
+    color: #bbf7d0;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+.arrow {
+    color: var(--light);
+    font-size: 25px;
+}
+
+.formula {
+    background: #071510;
+    padding: 16px;
+    border-radius: 10px;
+    color: #86efac;
+    font-family: monospace;
+    overflow-x: auto;
+    line-height: 1.8;
+}
+
+.note {
+    background: #29291a;
+    border: 1px solid #665a25;
+    border-left: 4px solid var(--yellow);
+    border-radius: 10px;
+    padding: 18px;
+    color: #fde68a;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: 25px;
+}
+
+select {
+    background: #071510;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px;
+    font-size: 14px;
+    width: 100%;
+    max-width: 300px;
+    margin-bottom: 10px;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 30px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+@media(max-width: 950px) {
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .two-column {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 550px) {
+    main {
+        padding: 30px 4%;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .metric-value {
+        font-size: 27px;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .flow {
+        flex-direction: column;
+    }
+
+    .flow-box {
+        width: 100%;
+    }
+
+    .arrow {
+        transform: rotate(90deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <a href="index.html" class="logo">
+        ☀ SolarVision
+    </a>
+
+    <nav>
+
+        <a href="index.html">Home</a>
+
+        <a href="predict.html">Prediction</a>
+
+        <a href="performance.html">Performance</a>
+
+        <a href="dashboard.html" class="btn">
+            Dashboard
+        </a>
+
+    </nav>
+
+</header>
+
+<main>
+
+    <div class="tag">
+        MACHINE LEARNING EVALUATION
+    </div>
+
+    <h1>Model Performance</h1>
+
+    <p>
+        Evaluation of four optimized Random Forest
+        regression models for AC and DC solar power
+        prediction across two solar plants.
+    </p>
+
+    <!-- R2 Summary -->
+
+    <section class="metrics-grid">
+
+        <div class="card metric-card">
+            <h3>Plant 1 — AC Power</h3>
+            <div class="metric-value">0.9953</div>
+            <div class="metric-label">Validation R²</div>
+        </div>
+
+        <div class="card metric-card">
+            <h3>Plant 1 — DC Power</h3>
+            <div class="metric-value">0.9953</div>
+            <div class="metric-label">Validation R²</div>
+        </div>
+
+        <div class="card metric-card">
+            <h3>Plant 2 — AC Power</h3>
+            <div class="metric-value">0.9045</div>
+            <div class="metric-label">Validation R²</div>
+        </div>
+
+        <div class="card metric-card">
+            <h3>Plant 2 — DC Power</h3>
+            <div class="metric-value">0.9049</div>
+            <div class="metric-label">Validation R²</div>
+        </div>
+
+    </section>
+
+    <!-- Interactive Charts -->
+
+    <section class="section two-column">
+
+        <div class="card">
+
+            <h2>Model Comparison</h2>
+
+            <label for="metricSelect">
+                Select evaluation metric
+            </label>
+
+            <br><br>
+
+            <select id="metricSelect">
+
+                <option value="r2">R² Score</option>
+
+                <option value="mae">
+                    Mean Absolute Error
+                </option>
+
+                <option value="rmse">
+                    Root Mean Squared Error
+                </option>
+
+                <option value="cv">
+                    Cross-validation RMSE
+                </option>
+
+            </select>
+
+            <div id="comparisonChart"
+                 aria-live="polite"></div>
+
+            <p id="chartNote"></p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Evaluation Insights</h2>
+
+            <h3 class="highlight">Plant 1</h3>
+
+            <p>
+                Both models achieved recorded R² scores
+                of approximately 0.9953, indicating a
+                strong fit on the validation data.
+            </p>
+
+            <h3 class="highlight">Plant 2</h3>
+
+            <p>
+                Both models achieved R² scores above
+                0.90. Their comparatively lower scores
+                indicate greater unexplained variation
+                in the validation data.
+            </p>
+
+            <h3 class="highlight">Interpretation</h3>
+
+            <p>
+                R² measures predictive fit rather than
+                classification accuracy. MAE and RMSE
+                measure prediction errors in the
+                original target units.
+            </p>
+
+            <p>
+                Absolute errors should not be compared
+                directly across targets with different
+                scales.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Evaluation Table -->
+
+    <section class="section card">
+
+        <h2>Detailed Evaluation Metrics</h2>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Model</th>
+                        <th>Algorithm</th>
+                        <th>CV RMSE</th>
+                        <th>Validation RMSE</th>
+                        <th>Validation MAE</th>
+                        <th>Validation R²</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="metricsTable"></tbody>
+
+            </table>
+
+        </div>
+
+        <p>
+            Source: saved_models/model_metadata.pkl —
+            recorded model selection and validation results.
+        </p>
+
+    </section>
+
+    <!-- Algorithm -->
+
+    <section class="section card">
+
+        <div class="tag">ALGORITHM</div>
+
+        <h2 style="margin-top:20px">
+            Random Forest Regression
+        </h2>
+
+        <p>
+            Random Forest is an ensemble machine learning
+            algorithm that combines multiple decision trees.
+            Each tree learns relationships between the
+            input features and the target power output.
+            The final regression prediction is obtained
+            by averaging the individual tree predictions.
+        </p>
+
+        <div class="flow">
+
+            <div class="flow-box">
+                Environmental<br>Inputs
+            </div>
+
+            <div class="arrow">→</div>
+
+            <div class="flow-box">
+                Feature<br>Engineering
+            </div>
+
+            <div class="arrow">→</div>
+
+            <div class="flow-box">
+                Random Forest<br>Decision Trees
+            </div>
+
+            <div class="arrow">→</div>
+
+            <div class="flow-box">
+                Predicted<br>AC / DC Power
+            </div>
+
+        </div>
+
+        <div class="formula">
+            Final prediction = Sum of tree predictions
+            / Number of trees
+        </div>
+
+        <p>
+            Random Forest can capture nonlinear
+            relationships between solar irradiation,
+            temperature, time and power generation.
+            Combining multiple trees helps reduce
+            variance compared with an individual tree.
+        </p>
+
+    </section>
+
+    <!-- Hyperparameters -->
+
+    <section class="section card">
+
+        <h2>Optimized Hyperparameters</h2>
+
+        <p>
+            Recorded best model parameters for the
+            AC and DC targets of each solar plant.
+        </p>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Hyperparameter</th>
+                        <th>Plant 1 Models</th>
+                        <th>Plant 2 Models</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>n_estimators</td>
+                        <td>230</td>
+                        <td>393</td>
+                    </tr>
+
+                    <tr>
+                        <td>max_depth</td>
+                        <td>None</td>
+                        <td>10</td>
+                    </tr>
+
+                    <tr>
+                        <td>min_samples_split</td>
+                        <td>9</td>
+                        <td>9</td>
+                    </tr>
+
+                    <tr>
+                        <td>min_samples_leaf</td>
+                        <td>4</td>
+                        <td>2</td>
+                    </tr>
+
+                    <tr>
+                        <td>max_features</td>
+                        <td>1.0</td>
+                        <td>sqrt</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- Features -->
+
+    <section class="section card">
+
+        <div class="tag">FEATURE ENGINEERING</div>
+
+        <h2 style="margin-top:20px">
+            11 Model Input Features
+        </h2>
+
+        <p>
+            Environmental measurements and temporal
+            variables are used together to estimate
+            solar power generation.
+        </p>
+
+        <div class="feature-grid">
+
+            <div class="feature">
+                🌡️ Ambient Temperature
+            </div>
+
+            <div class="feature">
+                🌡️ Module Temperature
+            </div>
+
+            <div class="feature">
+                ☀️ Irradiation
+            </div>
+
+            <div class="feature">Hour</div>
+
+            <div class="feature">Minute</div>
+
+            <div class="feature">Month</div>
+
+            <div class="feature">Day of Year</div>
+
+            <div class="feature">Hour Sine</div>
+
+            <div class="feature">Hour Cosine</div>
+
+            <div class="feature">Day-of-Year Sine</div>
+
+            <div class="feature">Day-of-Year Cosine</div>
+
+        </div>
+
+        <h3 style="margin-top:30px">
+            Cyclical Time Encoding
+        </h3>
+
+        <p>
+            Sine and cosine transformations represent
+            periodic time patterns while preserving
+            continuity across daily and annual cycles.
+        </p>
+
+        <div class="formula">
+
+            fractional_hour = hour + minute / 60
+            <br><br>
+
+            hour_sin = sin(2π × fractional_hour / 24)
+            <br>
+
+            hour_cos = cos(2π × fractional_hour / 24)
+            <br><br>
+
+            doy_sin = sin(2π × day_of_year / 366)
+            <br>
+
+            doy_cos = cos(2π × day_of_year / 366)
+
+        </div>
+
+    </section>
+
+    <!-- Metric Explanations -->
+
+    <section class="section">
+
+        <h2>Understanding Evaluation Metrics</h2>
+
+        <div class="two-column">
+
+            <div class="card">
+
+                <h3 class="highlight">
+                    R² — Coefficient of Determination
+                </h3>
+
+                <p>
+                    Measures predictive performance
+                    relative to predicting the mean
+                    target value. Values closer to 1
+                    indicate better fit.
+                </p>
+
+                <div class="formula">
+                    R² = 1 − (SSres / SStot)
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <h3 class="highlight">
+                    MAE — Mean Absolute Error
+                </h3>
+
+                <p>
+                    Measures the average absolute
+                    difference between actual and
+                    predicted power values.
+                    Lower values are preferable.
+                </p>
+
+                <div class="formula">
+                    MAE = Σ|Actual − Predicted| / n
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <h3 class="highlight">
+                    RMSE — Root Mean Squared Error
+                </h3>
+
+                <p>
+                    Measures prediction error while
+                    giving greater weight to large
+                    errors. Lower values are preferable.
+                </p>
+
+                <div class="formula">
+                    RMSE = √(Σ(Actual − Predicted)² / n)
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <h3 class="highlight">
+                    Cross-validation RMSE
+                </h3>
+
+                <p>
+                    Measures model error during
+                    cross-validation. The recorded
+                    best CV RMSE values are retained
+                    alongside the selected parameters.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Limitations -->
+
+    <section class="section card">
+
+        <h2>Model Limitations & Future Improvements</h2>
+
+        <p>
+            Predictions depend on the quality and
+            representativeness of the training data.
+            Unusual weather conditions, equipment
+            degradation and inputs outside the
+            training distribution may reduce reliability.
+        </p>
+
+        <p>
+            Future improvements include independent
+            testing on newer datasets, physical
+            consistency checks, live weather integration,
+            uncertainty estimation and periodic retraining.
+        </p>
+
+        <div class="note">
+
+            <strong>Evaluation transparency:</strong>
+
+            These metrics are recorded validation
+            results from the saved model metadata.
+            They have not been independently reproduced
+            on a new test dataset and do not guarantee
+            equivalent performance under future
+            operating conditions.
+
+        </div>
+
+    </section>
+
+    <section class="section card"
+             style="text-align:center">
+
+        <h2>Explore the Prediction System</h2>
+
+        <p>
+            Generate predictions using the trained
+            machine learning models.
+        </p>
+
+        <a href="predict.html" class="btn">
+            Try Prediction →
+        </a>
+
+        <a href="dashboard.html"
+           class="btn"
+           style="margin:10px">
+
+            Open Dashboard →
+
+        </a>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <strong style="color:#facc15;font-size:23px">
+        ☀ SolarVision
+    </strong>
+
+    <p>
+        Solar Power Prediction System<br>
+        SDC-I Project | 2026–27
+    </p>
+
+    <a href="index.html">Return to Homepage</a>
+
+</footer>
+
+<script>
+
+// Recorded results from model_metadata.pkl
+
+const models = [
+
+    {
+        name: "Plant 1 AC",
+        r2: 0.995319,
+        mae: 278.107816,
+        rmse: 555.710084,
+        cv: 708.091765
+    },
+
+    {
+        name: "Plant 1 DC",
+        r2: 0.995320,
+        mae: 2836.432353,
+        rmse: 5684.484639,
+        cv: 7272.190738
+    },
+
+    {
+        name: "Plant 2 AC",
+        r2: 0.904471,
+        mae: 762.905447,
+        rmse: 1831.037178,
+        cv: 2889.234023
+    },
+
+    {
+        name: "Plant 2 DC",
+        r2: 0.904901,
+        mae: 787.691121,
+        rmse: 1867.530315,
+        cv: 2960.475570
+    }
+
+];
+
+const table = document.getElementById("metricsTable");
+
+models.forEach(model => {
+
+    const row = document.createElement("tr");
+
+    const values = [
+
+        model.name,
+        "Random Forest",
+        model.cv.toFixed(2),
+        model.rmse.toFixed(2),
+        model.mae.toFixed(2),
+        model.r2.toFixed(6)
+
+    ];
+
+    values.forEach((value, index) => {
+
+        const cell = document.createElement("td");
+
+        cell.textContent = value;
+
+        if (index === 5) {
+            cell.className = "highlight";
+        }
+
+        row.appendChild(cell);
+
+    });
+
+    table.appendChild(row);
+
+});
+
+
+function renderChart() {
+
+    const metric =
+        document.getElementById("metricSelect").value;
+
+    const chart =
+        document.getElementById("comparisonChart");
+
+    const note =
+        document.getElementById("chartNote");
+
+    const maximum = metric === "r2"
+        ? 1
+        : Math.max(...models.map(m => m[metric]));
+
+    chart.replaceChildren();
+
+    models.forEach(model => {
+
+        const value = model[metric];
+
+        const percentage = value / maximum * 100;
+
+        const row = document.createElement("div");
+        row.className = "chart-row";
+
+        const label = document.createElement("div");
+        label.className = "chart-label";
+
+        const name = document.createElement("span");
+        name.textContent = model.name;
+
+        const number = document.createElement("span");
+
+        number.textContent = metric === "r2"
+            ? value.toFixed(6)
+            : value.toFixed(2);
+
+        label.append(name, number);
+
+        const track = document.createElement("div");
+        track.className = "track";
+
+        const bar = document.createElement("div");
+        bar.className = "bar";
+        bar.style.width = percentage + "%";
+
+        track.appendChild(bar);
+
+        row.append(label, track);
+
+        chart.appendChild(row);
+
+    });
+
+    note.textContent = metric === "r2"
+        ? "Higher R² is preferable. Scale: 0 to 1."
+        : "Lower error is preferable within comparable target scales. Bars are scaled to the largest displayed value.";
+
+}
+
+document
+    .getElementById("metricSelect")
+    .addEventListener("change", renderChart);
+
+renderChart();
+
+</script>
+
+</body>
+</html>
