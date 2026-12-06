@@ -1,5 +1,6 @@
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from pathlib import Path
 import joblib
@@ -7,7 +8,18 @@ import pandas as pd
 
 app = FastAPI(
     title="Solar Power Prediction API",
-    version="1.0"
+    version="1.1"
+)
+
+# Allow GitHub Pages frontend to access FastAPI
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://akshay07kannan.github.io"
+    ],
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["*"]
 )
 
 MODEL_DIR = Path(__file__).resolve().parent / "saved_models"
