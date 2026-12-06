@@ -6,7 +6,9 @@ from database import get_db_connection
 import joblib
 import pandas as pd
 import logging
+from auth import router as auth_router
 
+app.include_router(auth_router)
 app = FastAPI(
     title="Solar Power Prediction API",
     version="1.2"
